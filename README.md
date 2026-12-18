@@ -1,8 +1,10 @@
-# Dungeon 54
+# Dungeon54 Game Shelf
 
-A solo dungeon crawler played with a 54-card deck (a standard deck plus two jokers). Built with Vue 3, Vite 8, and TypeScript. The visual design uses the original suit artwork and colours in `design/sketch.svg` and `design/mobile.svg`.
+The Game Shelf collects 21 browser games, from solo card tables and daily logic puzzles to chess lessons and a drawing game for two. Use **Search games** to find a title or a genre.
 
-The [Game Shelf](https://dungeon54.gorgon-luma.ts.net/) collects replayable browser games with shuffled deals, generated boards, varied opponents, or a large library of challenges. [Play Dungeon 54](https://dungeon54.gorgon-luma.ts.net/dungeon54).
+![The Dungeon54 Game Shelf showing its search field and illustrated game cards](docs/game-shelf.jpg)
+
+Start with **Dungeon 54**, a solo dungeon crawler played with a standard deck and two jokers. Or try **Garden Sweeper** for a logic puzzle, **Knightwise** for chess, or **Drawful** for a two-player drawing game. [Open the Game Shelf on Tailscale](https://dungeon54.gorgon-luma.ts.net/)
 
 ## Run locally
 
@@ -14,7 +16,7 @@ pnpm install
 pnpm dev
 ```
 
-Open http://127.0.0.1:3333. To play Drawful with a second browser, also run `pnpm --dir drawful dev:server` in another terminal.
+Open [the Game Shelf on localhost](http://127.0.0.1:3333/). Drawful uses a separate server for multiplayer. [Run Drawful locally](drawful/README.md#run-locally)
 
 ```sh
 pnpm test       # Game rules and state transitions, using Node's test runner
