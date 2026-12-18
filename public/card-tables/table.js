@@ -75,13 +75,16 @@ function drawSection(section) {
   return area
 }
 
-function play({ game, genre }) {
+function play({ game, genre, reason }) {
   document.body.dataset.game = game.id
   document.title = game.title + ' · The Game Shelf'
   byId('cover').src = '/card-tables/art/' + game.id + '.webp'
   byId('genre').textContent = 'Solo · ' + genre
   byId('title').textContent = game.title
   byId('tagline').textContent = game.tagline
+  const credit = byId('game-credit')
+  credit.setAttribute('project', game.title)
+  credit.setAttribute('reason', reason)
   byId('rules').append(...game.rules.map(rule => element('li', '', rule)))
   byId('show-rules').onclick = () => byId('rules-dialog').showModal()
   byId('show-deal').onclick = () => byId('deal-dialog').showModal()

@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } fr
 import type { Drawing, GameMode, GameSummary, GameView, RoundDetail } from '../shared/game.ts'
 import { api, base, gameHref, gamePath } from './api.ts'
 import ColorSettings from './components/ColorSettings.vue'
+import GameCredit from './components/GameCredit.vue'
 import DrawingEditor from './components/DrawingEditor.vue'
 import DrawingReplay from './components/DrawingReplay.vue'
 import HomeGallery from './components/HomeGallery.vue'
@@ -467,10 +468,12 @@ onUnmounted(() => {
         </aside>
       </div>
     </template>
+    <GameCredit v-if="!playing" />
   </main>
   <dialog v-if="settingsOpen" ref="settingsDialog" class="play-settings" aria-label="Favorite color settings" @close="settingsOpen = false">
     <div class="settings-dialog-actions"><button type="button" class="button secondary" autofocus @click="settingsDialog?.close()">Back to game</button></div>
     <ColorSettings @change="settingsColors = $event" />
+    <GameCredit />
   </dialog>
   <SolveConfetti v-if="celebrating && showingResult" />
 </template>

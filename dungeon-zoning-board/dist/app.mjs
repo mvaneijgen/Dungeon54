@@ -276,7 +276,10 @@ $('help').addEventListener('click', () => {
     <li>Neighbors share an edge. Count distance horizontally and vertically, including through fixed features.</li>
     <li>Check the zoning rules as you build. A marked tile needs attention. Both rooms of a type must comply to earn its check.</li></ol>
     <p>Everyone gets the same daily site at midnight UTC. Choose <strong>New puzzle</strong> for a harder board with one solution. Return to the daily puzzle to resume your draft.</p>
-    <button id="got-it" class="primary">Back to planning</button>`);
+    <button id="got-it" class="primary">Back to planning</button>
+    <maker-credit project="Dungeon Zoning Board" reason="What if a dungeon needed a building permit? I wanted to turn the fine print into a daily logic puzzle, right down to how far a treasure room has to be from the exit.">
+      <a href="https://mvaneijgen.nl/">About the maker</a>
+    </maker-credit>`);
   $('got-it').addEventListener('click', () => modal.close());
 });
 function shareDialog() {

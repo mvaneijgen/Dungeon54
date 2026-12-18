@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowReactive, shallowRef } from 'vue'
 import CardFace from './CardFace.vue'
+import GameCredit from '../components/GameCredit.vue'
 import { GOAL, canDraw, canMove, canSelect, draw, findHint, hasMoves, isWon, mergeValues, move, newGame, type Card, type Difficulty, type Game, type Source } from './game'
 
 type MergeEffect = { destination: number; depth: number; color: number; values: number[] }
@@ -326,6 +327,10 @@ onUnmounted(() => {
           </ol>
           <p class="credit">Based on Martin Knopf’s iOS game Numsol.</p>
           <button class="solid" @click="dialog?.close()">Back to game</button>
+          <GameCredit
+            project="Numsol"
+            reason="I wanted to play Martin Knopf’s number solitaire in a browser. My favorite moment is when one move sets off a chain of merges all the way down a column."
+          />
         </template>
         <template v-else-if="panel === 'deal'">
           <img class="deal-art" src="/arcade/numsol.webp" alt="">

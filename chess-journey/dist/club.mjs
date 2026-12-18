@@ -1232,7 +1232,10 @@ function start(value) {
 }
 function settings() {
   const row=(key,label,glyph,on)=>'<button class="setting" data-action="'+key+'" aria-pressed="'+on+'">'+icon(glyph,18)+esc(label)+'<span>'+ (on?'On':'Off')+'</span></button>'
-  showDialog('Board preferences',row('sound','Move sounds','volume',profile.sound)+row('motion','Piece animation','flip',profile.motion)+'<p class="dialog-copy">Choose what Rowan helps you practice in My progress.</p>'+btn('nav','My progress','book','progress'))
+  showDialog('Board preferences',row('sound','Move sounds','volume',profile.sound)+row('motion','Piece animation','flip',profile.motion)+'<p class="dialog-copy">Choose what Rowan helps you practice in My progress.</p>'+btn('nav','My progress','book','progress')+`
+    <maker-credit project="Knightwise Chess Club" reason="I wanted to try a move, see how a coach would reply and then rewind to try another idea. That’s why Rowan lets you explore the same position more than once.">
+      <a href="https://mvaneijgen.nl/">About the maker</a>
+    </maker-credit>`)
 }
 function reflection(m, intent) {
   const after=new Chess(m.after), color=m.color

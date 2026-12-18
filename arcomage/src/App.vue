@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue
 import CardMark from './components/CardMark.vue'
 import KingdomView from './components/KingdomView.vue'
 import HowToPlay from './components/HowToPlay.vue'
+import GameCredit from './components/GameCredit.vue'
 import { getCard, production, resources } from './cards.ts'
 import { applyCard, canAfford, canPlay, canDiscard, chooseAction, newGame, takeAction } from './game.ts'
 import { getTavern, taverns } from './taverns.ts'
@@ -234,6 +235,7 @@ function cardLabel(id: string) {
       <p>The starting kingdom is chosen randomly. This tavern deals {{ tavern.cardsInHand }} cards to each side, then the active side draws one more. Starting tower, wall, production, and victory targets depend on the tavern.</p>
       <p>Cards are drawn from a shared pool with replacement using their original frequency weights. Duplicate cards are possible; there is no deck-building or finite draw pile.</p>
       <div class="rules-credit">Inspired by Arcomage from Might and Magic VII. Mechanics adapted from <a href="https://github.com/arcomage/arcomage-hd" target="_blank" rel="noreferrer">ArcoMage HD</a> by Tom Chen (MIT). Original interface and illustrations. All 102 card mechanics, draw weights, and tavern values follow ArcoMage HD. The rival uses a simpler AI. MMVI castle presets are HD extras, not original-game taverns.</div>
+      <GameCredit />
     </dialog>
 
     <dialog ref="restartDialog" aria-labelledby="restart-heading">

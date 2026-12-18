@@ -397,7 +397,10 @@ board.addEventListener('keydown', event => {
 byId('plant-tool').addEventListener('click', () => setTool('plant'));
 byId('flag-tool').addEventListener('click', () => setTool('flag'));
 byId('help').addEventListener('click', () => {
-  showDialog('How to play', '<p>Start with the flowers around the watering can.</p><ul><li><strong>Read a clue.</strong> A 0 means every tile touching it is safe, including diagonals. A 2 touches exactly two weeds.</li><li><strong>Plant or flag.</strong> Tap safe soil to plant a flower and reveal its clue. Hold soil to place or remove a flag. Planting a weed ends the game.</li><li><strong>Carry water.</strong> Grow an unbroken path through flowers and beds that share an edge. Water every bed to win.</li></ul><p>Swipe to explore larger gardens, or choose Overview to jump to a spot. Use arrow keys to move, Enter to use your tool, or F to flag. Right-click also flags a tile.</p>', [['Back to garden']]);
+  showDialog('How to play', `<p>Start with the flowers around the watering can.</p><ul><li><strong>Read a clue.</strong> A 0 means every tile touching it is safe, including diagonals. A 2 touches exactly two weeds.</li><li><strong>Plant or flag.</strong> Tap safe soil to plant a flower and reveal its clue. Hold soil to place or remove a flag. Planting a weed ends the game.</li><li><strong>Carry water.</strong> Grow an unbroken path through flowers and beds that share an edge. Water every bed to win.</li></ul><p>Swipe to explore larger gardens, or choose Overview to jump to a spot. Use arrow keys to move, Enter to use your tool, or F to flag. Right-click also flags a tile.</p>
+    <maker-credit project="Garden Sweeper" reason="I wanted to give the clues in Minesweeper a second purpose. Once I know where it’s safe to plant, can I grow a path that carries water to every flower bed?">
+      <a href="https://mvaneijgen.nl/">About the maker</a>
+    </maker-credit>`, [['Back to garden']]);
 });
 function requestGarden(level) {
   if (game.status === 'playing' && (plantedInOrder.length || game.cells.some(cell => cell.flagged))) {

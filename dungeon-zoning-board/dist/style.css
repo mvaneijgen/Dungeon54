@@ -200,3 +200,14 @@ dialog::backdrop { background:#080c09bf; }
   .tile.empty:hover .sprite { visibility: visible; opacity: .5; }
   .tile.empty:has(.sprite):hover::after { opacity: 0; }
 }
+
+dialog maker-credit {
+  display: flex;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--edge);
+  --credit-panel: var(--panel);
+  --credit-text: var(--text);
+  --credit-accent: var(--mint);
+}
+dialog maker-credit a { color: var(--mint); }

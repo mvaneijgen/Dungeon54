@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import KingdomView from './KingdomView.vue'
+import GameCredit from './GameCredit.vue'
 import { production, resources } from '../cards.ts'
 import { createTutorial, tutorialCard } from '../tutorial.ts'
 import { DEFAULT_TAVERN } from '../taverns.ts'
@@ -137,6 +138,7 @@ onBeforeUnmount(() => {
       <p class="tutorial-caption" role="status" aria-live="polite" aria-atomic="true">{{ frame.caption }}</p>
     </section>
 
+    <GameCredit />
     <div class="tutorial-navigation">
     <div class="tutorial-playback">
       <button class="quiet-button" @click="playSequence">↻ Replay animation</button>
