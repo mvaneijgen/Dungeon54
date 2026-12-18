@@ -10,12 +10,13 @@ if (typeof window !== 'undefined' && !customElements.get('maker-credit')) {
           * { box-sizing: border-box; }
           button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
           :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-          img { border-radius: 50%; }
+          picture { flex: none; aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+          picture img { display: block; width: 100%; height: auto; transform: scale(2); transform-origin: 40% top; }
           .byline {
             display: inline-flex; align-items: center; gap: 4px; min-height: 36px;
             font: 400 13px/1.3 system-ui, sans-serif; white-space: nowrap;
           }
-          .byline img { margin-right: 4px; }
+          .byline picture { width: 22px; margin-right: 4px; }
           .byline strong { color: var(--accent-color); font-weight: 600; }
           .byline:hover strong, a:hover { text-decoration: underline; text-underline-offset: 3px; }
           dialog {
@@ -33,7 +34,7 @@ if (typeof window !== 'undefined' && !customElements.get('maker-credit')) {
           .close:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
           header, footer { display: flex; align-items: center; gap: 16px; }
           header { padding-right: 28px; margin-bottom: 18px; }
-          header img { width: clamp(48px, 15vw, 68px); height: auto; }
+          header picture { width: clamp(48px, 15vw, 68px); }
           h2, h3, p { margin: 0; }
           h2 { font-size: clamp(20px, 5vw, 24px); letter-spacing: -.04em; line-height: 1.15; }
           header span { display: block; margin-top: 4px; color: var(--accent-color); font-size: 14px; line-height: 1.35; text-wrap: balance; }
@@ -50,7 +51,7 @@ if (typeof window !== 'undefined' && !customElements.get('maker-credit')) {
           @media print { :host { display: none; } }
         </style>
         <button type="button" class="byline" aria-haspopup="dialog">
-          <img width="22" height="22" alt=""> Built by <strong>@mvaneijgen</strong>
+          <picture><img width="22" height="22" alt=""></picture> Built by <strong>@mvaneijgen</strong>
         </button>
         <dialog aria-labelledby="maker-name" closedby="any">
           <article>
@@ -62,7 +63,7 @@ if (typeof window !== 'undefined' && !customElements.get('maker-credit')) {
               </button>
             </form>
             <header>
-              <img width="68" height="68" alt="">
+              <picture><img width="68" height="68" alt=""></picture>
               <div>
                 <h2 id="maker-name">Mitchel van Eijgen</h2>
                 <span>Graphic designer who loves technology</span>
