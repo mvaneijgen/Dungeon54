@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19221f">
+  <meta name="description" content="Play illustrated solo card games on Dungeon54.">
+  <link rel="icon" href="/arcade/shelf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/card-tables/table.css?v=6">
+  <title>Solo card tables · The Game Shelf</title>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="wordmark" href="/#card-tables"><img src="/arcade/shelf.svg" width="32" height="32" alt=""><span>The Game <i>Shelf</i></span></a>
+      <nav aria-label="Game controls">
+        <button id="show-rules" type="button">How to play</button>
+        <button id="show-deal" type="button">New deal</button>
+      </nav>
+    </header>
+    <main id="table" hidden>
+      <header class="game-info">
+        <img id="cover" class="cover" alt="">
+        <div class="intro">
+          <p class="genre" id="genre"></p>
+          <h1 id="title"></h1>
+        </div>
+        <dl id="stats" aria-label="Game progress"></dl>
+      </header>
+      <section class="felt" aria-label="Playing table">
+        <div class="statusbar">
+          <p id="message" role="status" tabindex="-1"></p>
+          <div class="history-controls">
+            <button id="undo" data-history="undo" type="button" aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl or ⌘ + Z)">Undo</button>
+            <button id="redo" data-history="redo" type="button" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" title="Redo (Ctrl or ⌘ + Shift + Z)">Redo</button>
+          </div>
+        </div>
+        <div id="board"></div>
+        <div id="actions"></div>
+      </section>
+    </main>
+    <noscript>Enable JavaScript to play these card games. <a href="/">Return to Game Shelf</a>.</noscript>
+  </div>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <h2 id="rules-title">How to play</h2>
+    <p id="tagline"></p>
+    <ol id="rules"></ol>
+    <form method="dialog"><button class="primary">Back to game</button></form>
+  </dialog>
+  <dialog id="deal-dialog" aria-labelledby="deal-title">
+    <h2 id="deal-title">Start a deal</h2>
+    <p>Shuffle a fresh deck or play this deal again from the beginning.</p>
+    <div class="dialog-actions">
+      <button id="shuffle" type="button" class="primary">Shuffle &amp; deal</button>
+      <button id="replay" type="button">Replay this deal</button>
+      <form method="dialog"><button>Cancel</button></form>
+    </div>
+  </dialog>
+  <script src="/card-tables/table.js" type="module"></script>
+  <script src="/src/history-shortcuts.ts" type="module"></script>
+</body>
+</html>

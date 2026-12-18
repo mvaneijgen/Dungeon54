@@ -1,0 +1,27 @@
+{
+  "name": "dungeon54",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3333",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "node --test src/game.test.ts src/flipflop/game.test.ts src/numsol/game.test.ts garden-sweeper/tests/game.test.mjs dungeon-zoning-board/tests/game.test.mjs chess-journey/tests/*.test.mjs card-table-tests/*.test.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.6",
+    "vue-tsc": "^3.3.14"
+  }
+}

@@ -1,0 +1,55 @@
+name: dungeon54
+services:
+  web:
+    image: nginx:stable-alpine
+    container_name: dungeon54
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8791:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  drawful:
+    build: ${DRAWFUL_BUILD_CONTEXT:-./drawful}
+    restart: unless-stopped
+    environment:
+      DRAWFUL_HOST: 0.0.0.0
+      DRAWFUL_PORT: "3336"
+      DRAWFUL_DB: /data/drawful.sqlite
+      DRAWFUL_SECURE_COOKIES: "1"
+    volumes:
+      - drawful-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3336/drawful/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  chess:
+    build:
+      context: ./chess-journey
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      KNIGHTWISE_ORIGIN: https://dungeon54.gorgon-luma.ts.net
+    volumes:
+      - chess-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3340/chess-journey/api/health"]
+      interval: 30s
+      start_period: 5s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  drawful-data:
+  chess-data:

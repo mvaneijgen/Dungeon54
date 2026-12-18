@@ -1,0 +1,36 @@
+.lesson-catalog { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; }
+.lesson-card { overflow:hidden; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.lesson-cover { display:grid; place-items:center; padding:16px; background:linear-gradient(120deg,#1d2b24,#334238); border-bottom:1px solid var(--line); }
+.lesson-card:nth-child(2) .lesson-cover { background:linear-gradient(120deg,#302b22,#413c30); }
+.lesson-card:nth-child(3) .lesson-cover { background:linear-gradient(120deg,#232c30,#34433e); }
+.lesson-cover .cv-board { width:104px; height:104px; border-radius:4px; }
+.lesson-card-copy { display:flex; flex-direction:column; align-items:start; gap:9px; padding:19px; flex:1; }
+.lesson-card h2 { font:400 1.65rem/1.12 var(--serif); margin:0; }
+.lesson-card p, .lesson-card small, .lesson-list span { color:var(--muted); line-height:1.45; }
+.lesson-card p { margin:0 0 7px; }
+.lesson-card small { margin-top:auto; }
+.lesson-card-actions, .lesson-recall { display:flex; flex-wrap:wrap; gap:6px; }
+.lesson-list { list-style:none; padding:0; margin:.6em 0; }
+.lesson-list li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid var(--line); font-size:.88rem; }
+.lesson-recall { align-items:center; }
+.lesson-recall h4 { flex-basis:100%; margin:0; }
+@media (max-width:530px) {
+  .lesson-card { display:grid; grid-template-columns:78px 1fr; }
+  .lesson-cover { padding:5px; border:0; }
+  .lesson-cover .cv-board { width:66px; height:66px; }
+  .lesson-card-copy { padding:14px; }
+}
+
+/* A short phone shares one bottom row between the move drawer and board controls. */
+@media (max-width:360px) and (max-height:520px) and (orientation:portrait) {
+  .play-table:has(.lesson-coach) .table-coach-note { max-height: none; overflow: visible; }
+  .lesson-coach .table-coach-actions { max-width: none; gap: 3px; }
+  .lesson-coach .table-coach-actions .btn { padding-inline: 5px; font-size: .75rem; }
+  .play-table:has(.lesson-coach) .board-space { position: relative; }
+  .play-table:has(.lesson-coach) .board-card { --tools-height: 0px; }
+  .play-table:has(.lesson-coach) .board-toolbar { position: absolute; right: 0; bottom: -33px; height: 29px; }
+  .play-table:has(.lesson-coach) .table-player > :not(.toolbar) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .play-table:has(.lesson-coach) .play-drawer { width: calc(100% - 35px); align-self: start; }
+}

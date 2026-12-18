@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16251e">
+  <script>
+    try {
+      if (localStorage.getItem('garden-sweeper.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch { /* Dark mode also works without browser storage. */ }
+  </script>
+  <meta name="description" content="Read the weed clues and plant a flowering path from your watering can to every garden bed.">
+  <title>Garden Sweeper</title>
+  <link rel="icon" href="./art/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=2">
+</head>
+<body>
+  <main class="page">
+    <nav class="game-nav" aria-label="Game navigation">
+      <a href="/"><span aria-hidden="true">←</span> The Game Shelf</a>
+      <button type="button" id="help" class="text-button"><span data-icon="help"></span>How to play</button>
+    </nav>
+    <header class="masthead">
+      <div class="masthead-copy">
+        <h1>Garden <em>Sweeper</em></h1>
+        <p>Read the clues. Avoid the weeds. Grow a flower path from the watering can to every bed.</p>
+      </div>
+      <img class="garden-art" src="./art/garden.webp" width="1200" height="400" alt="">
+    </header>
+
+    <div class="game-layout">
+      <section class="plot" aria-labelledby="plot-title">
+        <div class="plot-header">
+          <h2 id="plot-title"><span data-icon="sprout"></span>Garden plot</h2>
+          <div class="plot-actions">
+            <button type="button" class="text-button" id="new-game"><span data-icon="reset"></span>New garden</button>
+            <button type="button" class="text-button theme-button" id="theme-toggle" aria-label="Dark mode" aria-pressed="true" title="Switch to light mode"><span data-icon="sun"></span></button>
+          </div>
+        </div>
+        <div class="plot-settings">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty"></select>
+          <button type="button" class="text-button" id="plot-overview" aria-controls="board" hidden>Overview</button>
+        </div>
+        <p id="gesture-hint"></p>
+        <div class="plot-space">
+          <div class="plot-viewport">
+            <div class="plot-frame">
+              <div class="grid-corner" aria-hidden="true">✳</div>
+              <div id="columns" class="axis column-axis" aria-hidden="true"></div>
+              <div id="rows" class="axis row-axis" aria-hidden="true"></div>
+              <div id="board" class="board" role="group" aria-label="Garden plot" aria-describedby="gesture-hint board-keys"></div>
+            </div>
+          </div>
+        </div>
+        <span id="board-keys" class="visually-hidden">Use arrow keys to move. Enter or Space uses your selected tool. Press F to flag this tile.</span>
+        <div class="plot-footer">
+          <span class="plot-state" id="plot-state">In bloom</span>
+          <span id="plot-size"></span>
+        </div>
+      </section>
+
+      <aside class="bench" aria-label="Garden controls and progress">
+        <section class="progress-card" aria-labelledby="progress-title">
+          <div class="progress-top">
+            <h2 id="progress-title">Beds watered</h2>
+            <div class="progress-number"><b id="count">0</b><span> / <span id="total-beds"></span></span></div>
+          </div>
+          <div id="bed-meter" class="bed-meter" aria-hidden="true"></div>
+          <div class="plot-counts">
+            <span><i data-icon="weed"></i><strong id="weeds"></strong> weeds</span>
+            <span><i data-icon="flag"></i><strong id="flags">0</strong> flagged</span>
+          </div>
+        </section>
+
+        <section class="tools" aria-labelledby="tools-title">
+          <h2 id="tools-title">Garden tools</h2>
+          <div class="tool-switch" role="group" aria-label="Choose a garden tool">
+            <button type="button" id="plant-tool" aria-pressed="true"><span data-icon="trowel"></span>Plant</button>
+            <button type="button" id="flag-tool" aria-pressed="false"><span data-icon="flag"></span>Flag</button>
+          </div>
+          <p id="tool-hint">Plant safe soil, or tap a 0 to plant around it.</p>
+        </section>
+
+      </aside>
+    </div>
+    <p id="announce" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <button id="close-dialog" class="close-button" type="button" aria-label="Close"><span data-icon="close"></span></button>
+      <div class="dialog-art" data-icon="can" aria-hidden="true"></div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-copy"></div>
+      <div id="dialog-actions"></div>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript to play Garden Sweeper.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

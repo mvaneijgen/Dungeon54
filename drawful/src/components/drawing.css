@@ -1,0 +1,99 @@
+.drawing-editor,
+.drawing-replay {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.drawing-editor,
+.drawing-replay {
+  width: min(100%, max(360px, 72svh));
+  margin-inline: auto;
+}
+
+.drawing-replay {
+  width: min(100%, max(360px, 63svh));
+}
+
+.drawing-paper {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--control-line);
+  border-radius: 16px;
+  background: var(--drawing-paper);
+  background-image: radial-gradient(#30284c15 0.7px, transparent 0.7px);
+  background-size: 14px 14px;
+}
+
+.drawing-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.main-canvas .game-stage :is(.drawing-editor, .drawing-replay) {
+  width: 100%;
+  gap: 10px;
+}
+
+.main-canvas .game-stage .drawing-canvas {
+  block-size: 58vh;
+  block-size: 58dvh;
+  aspect-ratio: auto;
+}
+
+.drawing-paper-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+  color: var(--drawing-ink);
+  font-weight: 600;
+}
+
+.replay-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drawing-editor .canvas-button,
+.drawing-replay .canvas-button {
+  appearance: none;
+  min-height: 44px;
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+  padding: 7px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawing-editor .canvas-button.is-primary,
+.drawing-replay .canvas-button.is-primary,
+.drawing-editor .canvas-button[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
+}
+
+.drawing-editor .canvas-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.drawing-editor button:focus-visible,
+.drawing-replay button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.drawing-editor .drawing-colors button[aria-pressed='true']::before {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}

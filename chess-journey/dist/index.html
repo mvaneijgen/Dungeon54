@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101511">
+  <meta name="description" content="Choose your next move with Coach Rowan in 108 playable lessons on openings, tactics, defense, and endgames.">
+  <title>Lesson path · Knightwise Chess Club</title>
+  <link rel="icon" href="./pieces/wN.svg">
+  <link rel="preload" href="./fonts/dm-serif-text.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./club.css?v=notebook-1">
+  <link rel="stylesheet" href="./club-views.css?v=notebook-1">
+  <link rel="stylesheet" href="./journey.css?v=notebook-1">
+  <link rel="stylesheet" href="./lesson.css?v=lessons-1">
+  <link rel="stylesheet" href="./coached.css?v=path-108">
+  <script type="importmap">
+    {"imports":{
+      "./coached-content.mjs":"./coached-content.mjs?v=path-108",
+      "./coached-view.mjs":"./coached-view.mjs?v=path-108",
+      "./club-views.mjs":"./club-views.mjs?v=lessons-1",
+      "./journey-chapters.mjs":"./journey-chapters.mjs?v=notebook-1",
+      "./journey-session.mjs":"./journey-session.mjs?v=notebook-1",
+      "./journey-validation.mjs":"./journey-validation.mjs?v=notebook-1",
+      "./journey-view.mjs":"./journey-view.mjs?v=notebook-1",
+      "./practice.mjs":"./practice.mjs?v=notebook-1",
+      "./transfer.mjs":"./transfer.mjs?v=path-1",
+      "./progress-sync.mjs":"./progress-sync.mjs?v=path-1"
+    }}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to game</a>
+  <div id="app"></div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <dialog id="club-dialog"></dialog>
+  <script type="module" src="./club.mjs?v=path-1"></script>
+</body>
+</html>

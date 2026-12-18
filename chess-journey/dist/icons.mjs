@@ -1,0 +1,31 @@
+const paths = {
+  cloud: '<path d="M6 18a4.5 4.5 0 0 1-.2-9A6.5 6.5 0 0 1 18.4 8a5 5 0 0 1 .3 9.9"/><path d="m8.5 16.5 2.5 2.5 5-5"/>',
+  board: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  puzzle: '<path d="M4 4h6a3 3 0 1 1 5 0h5v6a3 3 0 1 0 0 5v5h-6a3 3 0 1 0-5 0H4v-6a3 3 0 1 0 0-5z"/>',
+  dice: '<rect x="2.5" y="7.5" width="13" height="13" rx="3"/><path d="m9 5 7-3a2.5 2.5 0 0 1 3 1.5l3 8a2.5 2.5 0 0 1-1.5 3L18 16"/><path d="M6.5 11.5h.01m5 5h.01m-2.5-2.5h.01M17 6h.01" stroke-width="3"/>',
+  journey: '<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>',
+  chevron: '<path d="m9 5 7 7-7 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  undo: '<path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 0 14" transform="translate(0 -1)"/>',
+  flip: '<path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/>',
+  bulb: '<path d="M9 18v-1c0-2.5-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5.5-4 8v1zM9.5 21h5M12 15v-4m-2-2 2 2 2-2"/>',
+  volume: '<path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m2.5-11a10 10 0 0 1 0 14"/>',
+  mute: '<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>',
+  flame: '<path d="M12 2c2 5-2 6-1 10 2-1 3-3 4-5 5 5 7 11 2 14a8 8 0 0 1-12-7c0-3 2-6 4-8 0 3 1 4 2 4 1-3 2-5 1-8z"/>',
+  leaf: '<path d="M20 3c1 12-2 17-9 17-4 0-7-2-7-6C4 7 12 8 20 3zM4 21l10-10"/>',
+  sparkle: '<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+  crown: '<path d="m3 7 5 5 4-8 4 8 5-5-2 11H5zM6 21h12"/>',
+  history: '<path d="M4 7a9 9 0 1 1-1 8M3 3v5h5M12 7v5l3 2"/>',
+  close: '<path d="m5 5 14 14m0-14L5 19"/>',
+  settings: '<path d="M3 7h7m5 0h6M3 17h12m5 0h1"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/>',
+  check: '<path d="m4 12 5 5L20 6"/>',
+  user: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-8 8H5l-3 2 1-6a8 8 0 0 1 7-12h3a8 8 0 0 1 8 8z"/><path d="M7 10h9m-9 4h6"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  flag: '<path d="M4 22V3c6-4 9 4 16 0v12c-7 4-10-4-16 0"/>',
+  book: '<path d="M3 5c4-1 6-1 9 1 3-2 5-2 9-1v14c-4-1-6-1-9 1-3-2-5-2-9-1zM12 6v14"/>',
+  knight: '<path d="m5 18 2-4 4-2-3 .5-3 1-2-2 5-6 2-3 2 2 3-1c4 3 5 8 4 15zM5 21h15"/><path d="M10 7h.1" stroke-width="2.8"/>',
+}
+export function icon(name, size=20) {
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[name] || '')+'</svg>'
+}

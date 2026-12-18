@@ -1,0 +1,16 @@
+.DS_Store
+.vite-ssg-dist
+.vite-ssg-temp
+*.local
+dist
+!garden-sweeper/dist/
+!dungeon-zoning-board/dist/
+!chess-journey/dist/
+dist-ssr
+node_modules
+.idea/
+*.log
+.openai/
+.env*
+drawful/data/
+*.sqlite*

@@ -1,0 +1,30 @@
+Knightwise real-game puzzles
+
+96 positions and their complete solution lines come from the Lichess puzzle
+database, published by Lichess under Creative Commons CC0 1.0 Universal.
+Database and format: https://database.lichess.org/#puzzles
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+Original Lichess puzzle IDs, source FENs, setup moves, themes, ratings and game
+links accompany each position in lichess-puzzles.mjs. Lichess ratings are
+puzzle difficulty estimates from the November 1, 2026 database snapshot.
+Knightwise supplies the lesson titles, prompts, hints and move explanations.
+
+Selection: 32 fork tactics, 32 loose-piece tactics and 32 mates in two.
+Each group has an equal number of White and Black positions in each difficulty
+band. Every line has two or three learner moves. Ratings range from 699 to
+1789. Each selected puzzle had at least 80 rated plays, a popularity score of
+90 or higher, and a rating deviation of at most 100 when sampled.
+
+Source: https://database.lichess.org/lichess_db_puzzle.csv.zst
+HTTP Last-Modified: Sun, 01 Nov 2026 07:57:40 GMT
+HTTP ETag: "6ae6f0f4-12766d85"
+The importer selected from the first 2 MiB of the compressed file. To
+regenerate from a decompressed copy of this snapshot, run from the repo root:
+node chess-journey/scripts/import-lichess.mjs puzzles.csv > chess-journey/dist/lichess-puzzles.mjs
+Lesson path
+
+The 25 tactics lessons in coached-tactics.mjs use additional real-game positions
+from the Lichess puzzle database (CC0). Each lesson links to its source puzzle.
+Knightwise supplies the titles, questions, hints, and free-play coaching.
+

@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --paper: #f5edda;
+  --muted: #c4c1b2;
+  --gold: #eacb84;
+  --line: #45463e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: var(--paper);
+  background: #181a18;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+img { display: block; max-width: 100%; }
+.shelf { width: min(1192px, calc(100% - 80px)); margin: auto; padding-bottom: 52px; }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 0 22px; border-bottom: 1px solid var(--line); }
+.wordmark { display: flex; align-items: center; gap: 13px; }
+.wordmark img { width: 38px; height: 38px; }
+.wordmark h1 { font: 600 clamp(1.75rem, 3.4vw, 2.65rem)/1 var(--serif); letter-spacing: -.055em; }
+.wordmark em { font-weight: 500; }
+.catalog-count { color: var(--muted); font-size: .89rem; }
+.description { color: var(--muted); line-height: 1.52; font-size: 1rem; }
+.triangle { display: inline-block; width: 0; height: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.games { display: grid; margin-top: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.game { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #22241f; }
+.cover { position: relative; aspect-ratio: 1.78; background: #383a32; overflow: hidden; border-bottom: 1px solid var(--line); }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.open-game { position: absolute; bottom: 9px; right: 9px; display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; border: 1px solid #fff3cf86; background: #181a18d9; color: var(--paper); }
+.open-game i { margin-left: 2px; }
+.card-copy { padding: 15px 15px 18px; }
+.genre { color: #d0bb8e; font-size: .72rem; font-weight: 650; line-height: 1.45; letter-spacing: .045em; text-transform: uppercase; }
+.card-copy h2 { font: 600 clamp(1.24rem, 2vw, 1.7rem)/1.13 var(--serif); letter-spacing: -.044em; margin: 6px 0; }
+.card-copy .description { font-size: .94rem; }
+@media (hover: hover) {
+  .game:hover { border-color: #c4a76d; }
+  .game:hover .open-game { background: #ffe0a0; color: #27271e; }
+}
+@media (min-width: 1500px) { .shelf { padding-top: 12px; } }
+@media (max-width: 950px) {
+  .shelf { width: min(100% - 40px, 780px); }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px) {
+  .shelf { width: calc(100% - 28px); padding-bottom: 24px; }
+  .masthead { padding: 15px 0; } .wordmark { gap: 8px; } .wordmark img { width: 28px; height: 28px; }
+  .catalog-count { font-size: .78rem; }
+  .games { gap: 10px; }
+  .card-copy { padding: 10px; }
+  .card-copy h2 { font-size: 1.24rem; }
+  .genre { font-size: .68rem; }
+  .card-copy .description { font-size: .9rem; }
+}
+@media (max-width: 410px) {
+  .games { grid-template-columns: 1fr; }
+  .game { display: grid; grid-template-columns: 36% minmax(0, 1fr); }
+  .cover { height: 100%; aspect-ratio: auto; min-height: 112px; border: none; border-right: 1px solid var(--line); }
+  .card-copy { align-self: center; }
+}

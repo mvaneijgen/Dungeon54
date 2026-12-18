@@ -1,0 +1,6 @@
+Chess pieces by Cburnett, sourced from the Lichess cburnett set.
+https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces
+Licensed under Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+The colors have been adapted for Knightwise Chess Club. Adapted pieces share this license.
