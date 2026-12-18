@@ -22,20 +22,32 @@ function redirectGameDirectory(server: ViteDevServer | PreviewServer) {
   })
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   server: { proxy: { '/drawful/api/': { target: 'http://127.0.0.1:3336', changeOrigin: false } } },
   preview: { proxy: { '/drawful/': { target: 'http://127.0.0.1:3336', changeOrigin: false } } },
   plugins: [
     vue(),
+    mode === 'public-release' && {
+      name: 'public-game-shelf',
+      transformIndexHtml(html) {
+        if (!html.includes('<!-- solo-card-tables -->')) return html
+        return html
+          .replace(/<!-- server-game:start -->[\s\S]*?<!-- server-game:end -->\s*/g, '')
+          .replace(/(<meta name="description" content=")[^"]+/, '$1Play free browser games on the Dungeon54 Game Shelf, including solitaire, card crawlers, and daily puzzles.')
+      },
+    },
     {
       name: 'shelf-card-tables',
       transformIndexHtml(html) {
-        return html.replace('<!-- solo-card-tables -->', () =>
+        if (!html.includes('<!-- solo-card-tables -->')) return html
+        const shelf = html.replace('<!-- solo-card-tables -->', () =>
           tables.map(({ game, genre }, index) => `<a class="game"${index === 0 ? ' id="card-tables"' : ''} href="/card-tables/?game=${game.id}" aria-labelledby="${game.id}-title">
             <div class="cover"><img loading="lazy" src="/card-tables/art/${game.id}.webp" alt=""><span class="open-game" aria-hidden="true"><i class="triangle"></i></span></div>
             <div class="card-copy"><p class="genre">Solo · ${escapeText(genre)}</p>
               <h2 id="${game.id}-title">${escapeText(game.title)}</h2><p class="description">${escapeText(game.tagline)}</p></div>
           </a>`).join('\n'))
+        const count = [...shelf.matchAll(/<a class="game"/g)].length
+        return shelf.replace(/\d+ browser games/, `${count} browser games`)
       },
     },
     {
@@ -49,4 +61,4 @@ export default defineConfig({
       input: ['index.html', 'dungeon54/index.html', 'flipflop/index.html', 'numsol/index.html', 'arcomage/index.html', 'puzzle-club/index.html', 'card-tables/index.html'],
     },
   },
-})
+}))

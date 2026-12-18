@@ -1,6 +1,6 @@
 {
   "name": "dungeon54",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.9",
@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 3333",
     "build": "vue-tsc --noEmit && vite build",
+    "build:public": "vue-tsc --noEmit && vite build --mode public-release --outDir dist-public && node scripts/prepare-public-release.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "vue-tsc --noEmit",
     "test": "node --test src/game.test.ts src/flipflop/game.test.ts src/numsol/game.test.ts garden-sweeper/tests/game.test.mjs dungeon-zoning-board/tests/game.test.mjs chess-journey/tests/*.test.mjs card-table-tests/*.test.mjs"

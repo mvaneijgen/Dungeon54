@@ -1,12 +1,12 @@
-# Storagebinkie deployment
+# Game Shelf deployment
 
 ## Public hosting at `dungeon54.mvaneijgen.nl`
 
-The shelf, Drawful and Knightwise use one origin. A public deployment needs a host for the static shelf and the two server processes. Keep `/drawful/` and `/chess-journey/api/` as same-origin routes and provide persistent storage for their SQLite databases.
+Run `pnpm build:public` to build the static Game Shelf into `dist-public/`. The public build contains 19 games. Drawful and Knightwise use SQLite and are available through the tailnet deployment below.
 
-The configuration below assumes Tailscale supplies authenticated player identities. Before opening the new site to the public, connect Knightwise to an authentication provider. The proxy must discard any identity header sent by a browser and pass only the identity verified by that provider. Map existing player accounts and restore a private backup before switching traffic if existing progress should carry over.
+In GitHub **Settings → Pages**, choose **GitHub Actions** as the source and set `dungeon54.mvaneijgen.nl` as the custom domain. In Cloudflare, add a DNS-only `CNAME` from `dungeon54` to `mvaneijgen.github.io`.
 
-Drawful rooms need no Tailscale account. Verify a new public room from two browsers and test that each Knightwise user sees their own saves before switching the domain.
+Run **Deploy public Game Shelf** on `main` from the repository’s **Actions** tab. Enable **Enforce HTTPS** after GitHub provisions the certificate, then open the shelf and test a few games.
 
 ## Current tailnet deployment
 

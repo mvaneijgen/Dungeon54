@@ -2,11 +2,13 @@
 
 [![Launch the Game Shelf](https://img.shields.io/badge/Launch-Game%20Shelf-eacb84?style=for-the-badge)](https://dungeon54.mvaneijgen.nl/) · [Open on Tailscale](https://dungeon54.gorgon-luma.ts.net/)
 
-The Game Shelf collects 21 browser games, from solo card tables and daily logic puzzles to chess lessons and a drawing game for two. Use **Search games** to find a title or a genre.
+The public Game Shelf collects 19 browser games, including solo card tables and daily logic puzzles. Use **Search games** to find a title or a genre. The Tailscale edition also includes Knightwise chess lessons and Drawful multiplayer.
 
 ![The Dungeon54 Game Shelf showing its search field and illustrated game cards](docs/game-shelf.jpg)
 
-Start with **Dungeon 54**, a solo dungeon crawler played with a standard deck and two jokers. Or try **Garden Sweeper** for a logic puzzle, **Knightwise** for chess, or **Drawful** for a two-player drawing game.
+Start with **Dungeon 54**, a solo dungeon crawler played with a standard deck and two jokers, or try **Garden Sweeper** for a logic puzzle.
+
+Build the public version with `pnpm build:public`. [Deploy the public Game Shelf](deploy/README.md#public-hosting-at-dungeon54mvaneijgennl)
 
 ## Run locally
 

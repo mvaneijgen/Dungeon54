@@ -22,6 +22,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm build:public
       - run: pnpm --dir drawful install --frozen-lockfile
       - run: pnpm --dir drawful test
       - run: pnpm --dir drawful build

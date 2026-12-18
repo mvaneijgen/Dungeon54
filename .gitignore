@@ -3,6 +3,7 @@
 .vite-ssg-temp
 *.local
 dist
+dist-public/
 !garden-sweeper/dist/
 !dungeon-zoning-board/dist/
 !chess-journey/dist/
