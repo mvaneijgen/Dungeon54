@@ -22,6 +22,8 @@ img { display: block; max-width: 100%; }
 .wordmark h1 { font: 600 clamp(1.75rem, 3.4vw, 2.65rem)/1 var(--serif); letter-spacing: -.055em; }
 .wordmark em { font-weight: 500; }
 .catalog-count { color: var(--muted); font-size: .89rem; }
+.shelf-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.shelf-footer maker-credit { --credit-panel: #22241f; --credit-text: var(--paper); --credit-accent: var(--gold); }
 .shelf-search { margin-top: 20px; }
 .shelf-search input { width: min(100%, 320px); padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; background: #22241f; color: var(--paper); font: inherit; }
 .shelf-search input::placeholder { color: var(--muted); }
