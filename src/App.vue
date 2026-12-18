@@ -9,6 +9,11 @@ import WinScreen from './components/WinScreen.vue'
 import { MAX_HEALTH, SHIELD_DURABILITY, damageFrom, healingFrom, isMonster, newGame, nextRound, playCard, redraw, suitInfo } from './game'
 import type { Card } from './game'
 
+const credit = {
+  project: 'Dungeon 54',
+  reason: 'I wanted to see how much of a dungeon I could fit into a deck of cards. Four cards make a room, the red suits keep you alive and even the jokers get a job.',
+}
+
 const game = ref(newGame())
 const roomCards = ref<Card[]>([])
 const board = ref<HTMLElement>()
@@ -271,6 +276,7 @@ function requestRestart() {
     </main>
 
     <p class="live-message" role="status" aria-live="polite" aria-atomic="true">{{ game.log[0] }}</p>
+    <footer><GameCredit v-bind="credit" /></footer>
 
     <dialog ref="rulebook" class="rulebook" aria-labelledby="rules-heading" @click="event => { if (event.target === rulebook) rulebook?.close() }">
       <div class="dialog-top"><h2 id="rules-heading">Rules</h2><button class="close-button" aria-label="Close rules" @click="rulebook?.close()">×</button></div>
@@ -288,10 +294,7 @@ function requestRestart() {
         <div><SuitIcon class="clubs" suit="clubs" /><p><strong>Clubs · Monsters.</strong> Attack with the card’s value.</p></div>
       </div>
       <p class="rule-footnote">A = 20 · J = 11 · Q = 12 · K = 13 · Joker = 21. Shields carry between rooms. Equipping a weaker shield still replaces the current one.</p>
-      <GameCredit
-        project="Dungeon 54"
-        reason="I wanted to see how much of a dungeon I could fit into a deck of cards. Four cards make a room, the red suits keep you alive and even the jokers get a job."
-      />
+      <GameCredit v-bind="credit" />
     </dialog>
     <dialog ref="restartDialog" class="restart-dialog" aria-labelledby="restart-heading">
       <h2 id="restart-heading">New run?</h2><p>Your current progress will be lost.</p>

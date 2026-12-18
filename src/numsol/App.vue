@@ -6,6 +6,11 @@ import { GOAL, canDraw, canMove, canSelect, draw, findHint, hasMoves, isWon, mer
 
 type MergeEffect = { destination: number; depth: number; color: number; values: number[] }
 
+const credit = {
+  project: 'Numsol',
+  reason: 'I wanted to play Martin Knopf’s number solitaire in a browser. My favorite moment is when one move sets off a chain of merges all the way down a column.',
+}
+
 const levels: Difficulty[] = ['easy', 'medium', 'hard']
 const suits = ['Ivory', 'Coral', 'Gold']
 const marks = ['✳︎', '◆', '●']
@@ -309,6 +314,7 @@ onUnmounted(() => {
     </Teleport>
     <p v-if="stuck" role="status" class="guide"><strong>No moves left.</strong> Undo a move or start a new deal.</p>
     <p v-else class="guide" role="status">{{ won ? 'Table cleared.' : guide }}</p>
+    <footer><GameCredit v-bind="credit" /></footer>
     <div v-if="drag" class="drag-card playing-card" aria-hidden="true" :style="{ left: drag.x + 'px', top: drag.y + 'px' }">
       <CardFace :card="drag.card" /><span v-if="drag.count > 1" class="drag-count">×{{ drag.count }}</span>
     </div>
@@ -327,10 +333,7 @@ onUnmounted(() => {
           </ol>
           <p class="credit">Based on Martin Knopf’s iOS game Numsol.</p>
           <button class="solid" @click="dialog?.close()">Back to game</button>
-          <GameCredit
-            project="Numsol"
-            reason="I wanted to play Martin Knopf’s number solitaire in a browser. My favorite moment is when one move sets off a chain of merges all the way down a column."
-          />
+          <GameCredit v-bind="credit" />
         </template>
         <template v-else-if="panel === 'deal'">
           <img class="deal-art" src="/arcade/numsol.webp" alt="">

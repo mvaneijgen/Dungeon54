@@ -215,7 +215,7 @@ function cardLabel(id: string) {
           <h2>Recent moves</h2><ol><li v-for="(entry, index) in game.log" :key="index">{{ entry }}</li></ol></details>
       </div>
     </main>
-
+    <footer><GameCredit /></footer>
 
     <HowToPlay v-if="tutorialOpen" @close="closeTutorial" @rules="showWrittenRules" />
 

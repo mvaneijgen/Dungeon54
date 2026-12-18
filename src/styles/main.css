@@ -196,7 +196,9 @@ dialog strong { font-weight: 600; color: #c4ceba; }
   .deck-card > span { font-size: 14px; }
 }
 @media (max-height: 520px) {
-  .game-shell { grid-template-rows: 44px minmax(0, 1fr) 18px; }
+  /* Keep the board full height in landscape, with credits just below. */
+  body { overflow-y: auto; }
+  .game-shell { height: calc(100dvh + 36px); grid-template-rows: 44px minmax(0, 1fr) 18px; }
   .room { padding: 4px 12px; gap: 4px; grid-template-rows: 24px minmax(0, 1fr) 44px; }
   .room-topline h2 { font-size: 23px; }
   .hand { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); width: min(100%, calc((100cqh - 104px) * 3.6 + 36px)); max-height: calc((100cqw - 36px) / 3.6); gap: 12px; }

@@ -8,7 +8,7 @@
   <script async src="https://mvaneijgen.nl/credits/maker-credit.js?v=2"></script>
   <title>Dungeon Zoning Board · Dungeon Dept.</title>
   <link rel="icon" href="./art/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
   <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -81,13 +81,18 @@
         <button type="button" id="share" class="primary"><svg class="icon"><use href="#i-share"/></svg>Share layout</button>
       </aside>
     </div>
-    <footer class="daily-footer"><span><svg class="icon"><use id="footer-icon" href="#i-calendar"/></svg><span id="puzzle-date"></span></span><span id="next-puzzle"><svg class="icon"><use href="#i-clock"/></svg>Next puzzle in <b id="countdown"></b></span><a id="return-daily" href="./" hidden>Return to daily puzzle</a></footer>
+    <div class="daily-footer"><span><svg class="icon"><use id="footer-icon" href="#i-calendar"/></svg><span id="puzzle-date"></span></span><span id="next-puzzle"><svg class="icon"><use href="#i-clock"/></svg>Next puzzle in <b id="countdown"></b></span><a id="return-daily" href="./" hidden>Return to daily puzzle</a></div>
+    <footer class="game-footer">
+      <maker-credit project="Dungeon Zoning Board" reason="What if a dungeon needed a building permit? I wanted to turn the fine print into a daily logic puzzle, right down to how far a treasure room has to be from the exit.">
+        <a href="https://mvaneijgen.nl/">About the maker</a>
+      </maker-credit>
+    </footer>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="modal" aria-labelledby="modal-title">
     <div class="modal-head"><h2 id="modal-title"></h2><button id="close" class="icon-button" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <div id="modal-body"></div>
   </dialog>
-  <script type="module" src="./app.mjs?v=3"></script>
+  <script type="module" src="./app.mjs?v=4"></script>
 </body>
 </html>

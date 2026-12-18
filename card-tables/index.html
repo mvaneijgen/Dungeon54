@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#19221f">
   <meta name="description" content="Play illustrated solo card games on Dungeon54.">
   <link rel="icon" href="/arcade/shelf.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/card-tables/table.css?v=7">
+  <link rel="stylesheet" href="/card-tables/table.css?v=8">
   <script async src="https://mvaneijgen.nl/credits/maker-credit.js?v=2"></script>
   <title>Solo card tables · The Game Shelf</title>
 </head>
@@ -40,6 +40,11 @@
         <div id="actions"></div>
       </section>
     </main>
+    <footer class="game-footer">
+      <maker-credit>
+        <a href="https://mvaneijgen.nl/">About the maker</a>
+      </maker-credit>
+    </footer>
     <noscript>Enable JavaScript to play these card games. <a href="/">Return to Game Shelf</a>.</noscript>
   </div>
   <dialog id="rules-dialog" aria-labelledby="rules-title">
@@ -47,9 +52,6 @@
     <p id="tagline"></p>
     <ol id="rules"></ol>
     <form method="dialog"><button class="primary">Back to game</button></form>
-    <maker-credit id="game-credit">
-      <a href="https://mvaneijgen.nl/">About the maker</a>
-    </maker-credit>
   </dialog>
   <dialog id="deal-dialog" aria-labelledby="deal-title">
     <h2 id="deal-title">Start a deal</h2>
@@ -60,7 +62,7 @@
       <form method="dialog"><button>Cancel</button></form>
     </div>
   </dialog>
-  <script src="/card-tables/table.js" type="module"></script>
+  <script src="/card-tables/table.js?v=8" type="module"></script>
   <script src="/src/history-shortcuts.ts" type="module"></script>
 </body>
 </html>

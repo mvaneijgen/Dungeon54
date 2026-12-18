@@ -18,5 +18,6 @@ maker-credit {
   --credit-text: var(--ink);
   --credit-accent: var(--blue-text);
 }
+footer > maker-credit { justify-content: center; }
 a { color: var(--blue-text); }
 </style>

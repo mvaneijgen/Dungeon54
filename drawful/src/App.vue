@@ -468,7 +468,7 @@ onUnmounted(() => {
         </aside>
       </div>
     </template>
-    <GameCredit v-if="!playing" />
+    <footer><GameCredit /></footer>
   </main>
   <dialog v-if="settingsOpen" ref="settingsDialog" class="play-settings" aria-label="Favorite color settings" @close="settingsOpen = false">
     <div class="settings-dialog-actions"><button type="button" class="button secondary" autofocus @click="settingsDialog?.close()">Back to game</button></div>

@@ -7,6 +7,11 @@ import { SUITS, canMove, canSelect, dealRow, hasMoves, isWon, move, newGame } fr
 import type { Card, Destination, Game, Source } from './game'
 import { useCardDrag } from './useCardDrag'
 
+const credit = {
+  project: 'Flipflop Solitaire',
+  reason: 'I like being able to build a stack in either direction. I wanted to make a browser table where I could try a ridiculous run, see where it led and undo it if I got stuck.',
+}
+
 const state = shallowRef(newGame())
 const history = shallowReactive<Game[]>([])
 const future = shallowReactive<Game[]>([])
@@ -254,6 +259,7 @@ const draggedCards = computed(() => drag.value ? cardsAt(drag.value.source) : []
         </footer>
       </div>
     </main>
+    <footer><GameCredit v-bind="credit" /></footer>
 
     <dialog ref="rules" class="ff-dialog" aria-labelledby="rules-title" @keydown.esc.stop>
       <div class="dialog-top"><h2 id="rules-title">How to play</h2><button class="close-button" aria-label="Close rules" @click="rules?.close()">×</button></div>
@@ -265,10 +271,7 @@ const draggedCards = computed(() => drag.value ? cardsAt(drag.value.source) : []
       </ol>
       <p>Tap a card and then a lit pile, or drag it there. Undo takes back one move, including a stock deal.</p>
       <button class="button button-primary" @click="rules?.close()">Back to game</button>
-      <GameCredit
-        project="Flipflop Solitaire"
-        reason="I like being able to build a stack in either direction. I wanted to make a browser table where I could try a ridiculous run, see where it led and undo it if I got stuck."
-      />
+      <GameCredit v-bind="credit" />
     </dialog>
     <dialog ref="newDealDialog" class="ff-dialog" aria-labelledby="new-deal-title">
       <div class="dialog-top"><h2 id="new-deal-title">Start a new deal?</h2><button class="close-button" aria-label="Cancel" @click="newDealDialog?.close()">×</button></div>

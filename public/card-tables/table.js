@@ -82,9 +82,10 @@ function play({ game, genre, reason }) {
   byId('genre').textContent = 'Solo · ' + genre
   byId('title').textContent = game.title
   byId('tagline').textContent = game.tagline
-  const credit = byId('game-credit')
+  const credit = document.querySelector('.game-footer maker-credit')
   credit.setAttribute('project', game.title)
   credit.setAttribute('reason', reason)
+  byId('rules-dialog').append(credit.cloneNode(true))
   byId('rules').append(...game.rules.map(rule => element('li', '', rule)))
   byId('show-rules').onclick = () => byId('rules-dialog').showModal()
   byId('show-deal').onclick = () => byId('deal-dialog').showModal()

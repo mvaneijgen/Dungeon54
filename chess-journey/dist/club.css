@@ -225,8 +225,12 @@ dialog maker-credit {
   margin-top: 16px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
+}
+maker-credit {
   --credit-panel: var(--surface);
   --credit-text: var(--text);
   --credit-accent: var(--sage);
 }
-dialog maker-credit a { color: var(--sage); }
+maker-credit a { color: var(--sage); }
+
+.game-footer { display: flex; justify-content: center; margin-left: var(--side); padding-bottom: 12px; }
