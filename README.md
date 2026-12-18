@@ -1,10 +1,12 @@
 # Dungeon54 Game Shelf
 
+[![Launch the Game Shelf](https://img.shields.io/badge/Launch-Game%20Shelf-eacb84?style=for-the-badge)](https://dungeon54.mvaneijgen.nl/) · [Open on Tailscale](https://dungeon54.gorgon-luma.ts.net/)
+
 The Game Shelf collects 21 browser games, from solo card tables and daily logic puzzles to chess lessons and a drawing game for two. Use **Search games** to find a title or a genre.
 
 ![The Dungeon54 Game Shelf showing its search field and illustrated game cards](docs/game-shelf.jpg)
 
-Start with **Dungeon 54**, a solo dungeon crawler played with a standard deck and two jokers. Or try **Garden Sweeper** for a logic puzzle, **Knightwise** for chess, or **Drawful** for a two-player drawing game. [Open the Game Shelf on Tailscale](https://dungeon54.gorgon-luma.ts.net/)
+Start with **Dungeon 54**, a solo dungeon crawler played with a standard deck and two jokers. Or try **Garden Sweeper** for a logic puzzle, **Knightwise** for chess, or **Drawful** for a two-player drawing game.
 
 ## Run locally
 
