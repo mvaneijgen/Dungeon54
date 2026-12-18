@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dungeon54.mvaneijgen.nl/sitemap.xml

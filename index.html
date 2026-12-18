@@ -4,10 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181a18">
-  <meta name="description" content="Explore The Game Shelf, including Dungeon 54, solo card tables, chess, Drawful, and fresh logic puzzles.">
+  <meta name="description" content="Play free browser games on the Dungeon54 Game Shelf, including solitaire, card crawlers, chess lessons, drawing games, and daily puzzles.">
+  <link rel="canonical" href="https://dungeon54.mvaneijgen.nl/">
+  <link rel="icon" href="/shelf-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/arcade/shelf.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/src/shelf.css">
-  <title>The Game Shelf</title>
+  <script type="module" src="/src/shelf-search.js"></script>
+  <title>Dungeon54 Game Shelf · Free browser games</title>
 </head>
 <body>
   <main class="shelf">
@@ -16,10 +20,14 @@
         <img src="/arcade/shelf.svg" alt="" width="44" height="44">
         <h1>The Game <em>Shelf</em></h1>
       </div>
-      <span class="catalog-count">21 browser games</span>
+      <span class="catalog-count" id="game-count" role="status">21 browser games</span>
     </header>
 
-    <nav class="games" aria-label="Games">
+    <search class="shelf-search" hidden>
+      <input id="game-search" type="search" aria-label="Search games" aria-controls="games" placeholder="Search games">
+    </search>
+    <p class="description" id="game-search-empty" hidden>No games match your search.</p>
+    <nav class="games" id="games" aria-label="Games">
       <a class="game" href="/dungeon54" aria-labelledby="dungeon-title">
         <div class="cover"><img src="/arcade/dungeon54.webp" alt="" fetchpriority="high"><span class="open-game" aria-hidden="true"><i class="triangle"></i></span></div>
         <div class="card-copy">
