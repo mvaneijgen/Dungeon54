@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { readFile, rm } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { tables } from '../public/card-tables/games.js'
 
 const output = new URL('../dist-public/', import.meta.url)
 const privateRoutes = ['/chess-journey/', '/drawful/']
@@ -15,3 +16,65 @@ await Promise.all([
   ...privateRoutes.map((route) => rm(new URL(route.slice(1, -1), output), { recursive: true, force: true })),
   rm(new URL('arcade/drawful.webp', output), { force: true }),
 ])
+
+// Pages serves the same HTML for every query string. Give each game a
+// directory while keeping /card-tables/?game=... playable for old links.
+const site = 'https://dungeon54.mvaneijgen.nl/'
+const table = await readFile(new URL('card-tables/index.html', output), 'utf8')
+const sitemap = new URL('sitemap.xml', output)
+let xml = await readFile(sitemap, 'utf8')
+
+function escape(text) {
+  return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+for (const { game } of tables) {
+  assert.match(game.id, /^[a-z0-9-]+$/)
+  const path = `card-tables/${game.id}/`
+  const html = table
+    .replace('<body>', `<body data-game="${game.id}">`)
+    .replace(/<title>.*?<\/title>/, `<title>${escape(game.title)} · The Game Shelf</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escape(game.tagline)}">`)
+  assert(html.includes(`data-game="${game.id}"`))
+  await mkdir(new URL(path, output), { recursive: true })
+  await writeFile(new URL(path + 'index.html', output), html)
+  xml = xml.replace('</urlset>', `  <url><loc>${site}${path}</loc></url>\n</urlset>`)
+}
+await writeFile(sitemap, xml)
+
+// Include the standalone games copied from public/ as well as Vite entries.
+for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  assert(url.startsWith(site))
+  const path = url.slice(site.length)
+  const file = new URL(path + 'index.html', output)
+  const html = await readFile(file, 'utf8')
+  const title = html.match(/<title>(.*?)<\/title>/)[1]
+  const description = html.match(/<meta name="description" content="([^"]+)"/)[1]
+  const id = path.split('/').at(-2) || 'shelf'
+  const image = `share/${id}.jpg`
+  const alt = id === 'shelf' ? 'The Game Shelf with illustrated garden, dungeon and moth covers'
+    : id === 'card-tables' ? 'Solo card tables with illustrated bells, hourglass and moonlit boat'
+    : 'Illustrated game cover for ' + title.split(/ · | — /)[0]
+  assert((await readFile(new URL(image, output))).length > 0, image)
+  const head = `  <link rel="canonical" href="${url}">
+  <meta name="author" content="Mitchel van Eijgen">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dungeon54 Game Shelf">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${site}${image}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${alt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@mvaneijgen">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${description}">
+  <meta name="twitter:image" content="${site}${image}">
+  <meta name="twitter:image:alt" content="${alt}">`
+  await writeFile(file, html.replace(/ *<link rel="canonical".*\n/, '').replace('</head>', head + '\n</head>'))
+}

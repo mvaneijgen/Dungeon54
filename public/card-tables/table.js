@@ -4,7 +4,7 @@ const byId = id => document.getElementById(id)
 const suits = { spades: '♠', hearts: '♥', diamonds: '♦', clubs: '♣' }
 const ranks = ['','A','2','3','4','5','6','7','8','9','10','J','Q','K']
 const rankNames = { 1: 'Ace', 11: 'Jack', 12: 'Queen', 13: 'King' }
-const id = new URLSearchParams(location.search).get('game')
+const id = document.body.dataset.game || new URLSearchParams(location.search).get('game')
 const current = tables.find(({ game }) => game.id === id)
 
 function element(tag, className, content) {

@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => ({
       transformIndexHtml(html) {
         if (!html.includes('<!-- solo-card-tables -->')) return html
         const shelf = html.replace('<!-- solo-card-tables -->', () =>
-          tables.map(({ game, genre }, index) => `<a class="game"${index === 0 ? ' id="card-tables"' : ''} href="/card-tables/?game=${game.id}" aria-labelledby="${game.id}-title">
+          tables.map(({ game, genre }, index) => `<a class="game"${index === 0 ? ' id="card-tables"' : ''} href="/card-tables/${mode === 'public-release' ? game.id + '/' : '?game=' + game.id}" aria-labelledby="${game.id}-title">
             <div class="cover"><img loading="lazy" src="/card-tables/art/${game.id}.webp" alt=""><span class="open-game" aria-hidden="true"><i class="triangle"></i></span></div>
             <div class="card-copy"><p class="genre">Solo · ${escapeText(genre)}</p>
               <h2 id="${game.id}-title">${escapeText(game.title)}</h2><p class="description">${escapeText(game.tagline)}</p></div>
