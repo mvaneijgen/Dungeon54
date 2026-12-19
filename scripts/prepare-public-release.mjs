@@ -56,7 +56,7 @@ for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
     : id === 'card-tables' ? 'Solo card tables with illustrated bells, hourglass and moonlit boat'
     : 'Illustrated game cover for ' + title.split(/ · | — /)[0]
   assert((await readFile(new URL(image, output))).length > 0, image)
-  const head = `  <link rel="canonical" href="${url}">
+  let head = `  <link rel="canonical" href="${url}">
   <meta name="author" content="Mitchel van Eijgen">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
@@ -76,5 +76,17 @@ for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${site}${image}">
   <meta name="twitter:image:alt" content="${alt}">`
+  if (path && path !== 'card-tables/') {
+    const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
+    const game = {
+      '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'],
+      name: decode(title.split(/ · | — /)[0]), url, image: site + image,
+      description: decode(description), inLanguage: 'en', applicationCategory: 'GameApplication',
+      gamePlatform: 'Web browser', operatingSystem: 'Any',
+      author: { '@type': 'Person', name: 'Mitchel van Eijgen', url: 'https://mvaneijgen.nl/' },
+      isPartOf: { '@id': site + '#app' },
+    }
+    head += `\n  <script type="application/ld+json">${JSON.stringify(game).replaceAll('<', '\\u003c')}</script>`
+  }
   await writeFile(file, html.replace(/ *<link rel="canonical".*\n/, '').replace('</head>', head + '\n</head>'))
 }

@@ -66,3 +66,8 @@ img { display: block; max-width: 100%; }
   .cover { height: 100%; aspect-ratio: auto; min-height: 112px; border: none; border-right: 1px solid var(--line); }
   .card-copy { align-self: center; }
 }
+
+.tool-guide { max-width: 70ch; margin: 0 auto; padding: 1em 1.25em; font-size: 14px; line-height: 1.55; text-align: left; }
+.tool-guide summary { cursor: pointer; font-weight: 600; }
+.tool-guide p, .tool-guide h2 { margin: .75em 0 0; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.tool-guide a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
