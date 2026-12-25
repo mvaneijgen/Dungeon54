@@ -127,9 +127,10 @@ select {
 #empty { text-align: center; color: var(--muted); padding: 36px 0; }
 
 section { margin-top: 30px; --accent: #9dcbb1; }
-section:nth-of-type(2) { --accent: #9dc3dd; }
-section:nth-of-type(3) { --accent: #e8ad94; }
-section:nth-of-type(4) { --accent: var(--gold); }
+section:nth-of-type(2) { --accent: #c9b8e4; }
+section:nth-of-type(3) { --accent: #9dc3dd; }
+section:nth-of-type(4) { --accent: #e8ad94; }
+section:nth-of-type(5) { --accent: var(--gold); }
 h2 { gap: 10px; color: var(--accent); font: 600 1.55rem var(--serif); letter-spacing: -.035em; }
 h2 svg { width: 23px; }
 ul { padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

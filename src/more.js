@@ -95,7 +95,7 @@ function filter() {
   updateOptions(type, types)
   updateOptions(creator, creators)
   for (const section of sections) section.hidden = !section.querySelector('li:not([hidden])')
-  status.textContent = visible + (visible === 1 ? ' game' : ' games')
+  status.textContent = visible + (visible === 1 ? ' result' : ' results')
   reset.hidden = !(input.value || type.value || creator.value || starred)
   empty.hidden = visible > 0
   empty.textContent = starred && !saved.size
