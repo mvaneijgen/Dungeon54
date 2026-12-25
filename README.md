@@ -10,6 +10,14 @@ Start with **Dungeon 54**, a solo dungeon crawler played with a standard deck an
 
 Build the public version with `pnpm build:public`. [Deploy the public Game Shelf](deploy/README.md#public-hosting-at-dungeon54mvaneijgennl)
 
+## More games
+
+[More games](https://dungeon54.mvaneijgen.nl/more) lists games hosted by other creators. Edit [more.html](more.html) to add a game.
+
+- Add a list item with a direct HTTPS link under the matching game type. A new section with a heading creates a new type automatically.
+- Add a creator link and short description under `#creators`. The filter matches games to creators by hostname and falls back to the hostname for new sites.
+- Optional `data-keywords` provide search aliases. Use `data-styles="Diagonal, Jigsaw"` for games that fit several styles within a type.
+
 ## Run locally
 
 Use Node.js 24 LTS (also recorded in `.nvmrc`) and pnpm 9.15.9.

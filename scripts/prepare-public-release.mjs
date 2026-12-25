@@ -5,13 +5,18 @@ import { tables } from '../public/card-tables/games.js'
 const output = new URL('../dist-public/', import.meta.url)
 const privateRoutes = ['/chess-journey/', '/drawful/']
 
-// The external puzzle directory is accessible only by direct link.
-const directory = await readFile(new URL('krazydad/index.html', output), 'utf8')
-assert.match(directory, /<meta name="robots" content="noindex, nofollow">/)
+// Publish the directory at /more and keep bookmarks for the old pickers working.
+const directory = await readFile(new URL('more.html', output), 'utf8')
+assert(directory.includes('https://cluesbysam.com/') && directory.includes('https://krazydad.com/play/'))
+const home = await readFile(new URL('index.html', output), 'utf8')
+assert(home.includes('href="/more"'))
+for (const route of ['krazydad', 'more-games']) {
+  const redirect = await readFile(new URL(route + '/index.html', output), 'utf8')
+  assert(redirect.includes('url=/more'))
+}
 
 for (const filename of ['index.html', 'sitemap.xml']) {
   const contents = await readFile(new URL(filename, output), 'utf8')
-  assert(!contents.includes('/krazydad/'), `${filename} lists the unlisted puzzle directory`)
   for (const route of privateRoutes) {
     assert(!contents.includes(route), `${filename} links to private game ${route}`)
   }
@@ -45,7 +50,8 @@ for (const { game } of tables) {
   await writeFile(new URL(path + 'index.html', output), html)
   xml = xml.replace('</urlset>', `  <url><loc>${site}${path}</loc></url>\n</urlset>`)
 }
-await writeFile(sitemap, xml)
+// /more is a directory of links, so it has no VideoGame schema.
+await writeFile(sitemap, xml.replace('</urlset>', '  <url><loc>' + site + 'more</loc></url>\n</urlset>'))
 
 // Include the standalone games copied from public/ as well as Vite entries.
 for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {

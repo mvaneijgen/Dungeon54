@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="canonical" href="https://dungeon54.mvaneijgen.nl/more">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a18">
+  <meta name="description" content="Find games by other creators, from KrazyDad’s logic puzzles to the daily mystery at Clues by Sam. Filter by type, search and save favorites.">
+  <title>More games · Game Shelf</title>
+  <link rel="icon" href="/arcade/shelf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/shelf.css">
+  <link rel="stylesheet" href="/src/more.css">
+  <script type="module" src="/src/more.js"></script>
+</head>
+<body>
+  <main class="shelf">
+    <nav>
+      <a href="/"><img src="/arcade/shelf.svg" width="26" height="26" alt="">Game Shelf</a>
+      <a href="#creators">Creators <span aria-hidden="true">↓</span></a>
+    </nav>
+    <header>
+      <img class="sky" src="/arcade/more.svg" alt="">
+      <h1>More <em>games</em></h1>
+      <p>Play on the creator’s site or star a game for later.</p>
+    </header>
+
+    <search hidden>
+      <label class="find">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" placeholder="Find a game" aria-label="Find a game" autocomplete="off">
+      </label>
+      <select id="type" aria-label="Game type"><option value="">All types</option></select>
+      <select id="creator" aria-label="Creator"><option value="">All creators</option></select>
+      <button type="button" aria-pressed="false" id="favorites">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z"/></svg>
+        Favorites
+      </button>
+      <span role="status"></span>
+    </search>
+    <div id="empty" hidden>
+      <p></p>
+      <button type="button">Clear filters</button>
+    </div>
+
+    <!-- Each section defines a game type. Creator names come from the website links below. -->
+    <section data-keywords="logic grids">
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.7 6.6-.9z"/></svg>Logic &amp; deduction</h2>
+      <ul>
+        <li data-keywords="daily mystery detective crime innocent guilty"><a href="https://cluesbysam.com/">Clues by Sam</a></li>
+        <li><a href="https://krazydad.com/play/queens/">7 Queens</a></li>
+        <li data-keywords="light up"><a href="https://krazydad.com/play/akari/">Akari</a></li>
+        <li><a href="https://krazydad.com/play/battleships/">Battleships</a></li>
+        <li><a href="https://krazydad.com/play/binox/">Binox (Binairo)</a></li>
+        <li><a href="https://krazydad.com/play/dumplings/">Dumplings</a></li>
+        <li><a href="https://krazydad.com/play/galaxies/">Galaxies</a></li>
+        <li><a href="https://krazydad.com/play/konograms/">Konograms (Nonograms)</a></li>
+        <li data-keywords="minesweeper"><a href="https://krazydad.com/play/limesweeper/">Limesweeper</a></li>
+        <li><a href="https://krazydad.com/play/starbattle/">Star Battle</a></li>
+        <li><a href="https://krazydad.com/play/troix/">Troix</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h10a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h10"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></svg>Paths &amp; loops</h2>
+      <ul>
+        <li><a href="https://krazydad.com/play/area51/">Area 51</a></li>
+        <li data-keywords="hashiwokakero"><a href="https://krazydad.com/play/bridges/">Bridges (Hashi)</a></li>
+        <li data-keywords="corral"><a href="https://krazydad.com/play/corral/">Cow &amp; Cactus</a></li>
+        <li><a href="https://krazydad.com/play/masyu/">Masyu</a></li>
+        <li><a href="https://krazydad.com/play/slitherlink/">Slitherlink</a></li>
+        <li><a href="https://krazydad.com/play/splitends/">Split Ends</a></li>
+        <li><a href="https://krazydad.com/play/tracks/">Train Tracks</a></li>
+        <li><a href="https://krazydad.com/play/vslitherlink/">Variety Slitherlink</a></li>
+        <li><a href="https://krazydad.com/play/vermicelli/">Vermicelli</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h8M7 3v8m7-4h7M4 15l6 6m0-6-6 6m10-5h7m-7 4h7"/></svg>Number puzzles</h2>
+      <ul>
+        <li><a href="https://krazydad.com/play/futoshiki/">Futoshiki</a></li>
+        <li data-keywords="kenken arithmetic"><a href="https://krazydad.com/play/inkies/">Inkies</a></li>
+        <li><a href="https://krazydad.com/play/kakuro/">Kakuro</a></li>
+        <li><a href="https://krazydad.com/play/kropki/">Kropki</a></li>
+        <li><a href="https://krazydad.com/play/ripple/">Ripple Effect</a></li>
+        <li><a href="https://krazydad.com/play/sky4/">Skyscraper 4×4</a></li>
+        <li><a href="https://krazydad.com/play/sky5/">Skyscraper 5×5</a></li>
+        <li><a href="https://krazydad.com/play/sky6/">Skyscraper 6×6</a></li>
+        <li><a href="https://krazydad.com/play/suguru/">Suguru</a></li>
+      </ul>
+    </section>
+
+    <section data-keywords="variants">
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Sudoku</h2>
+      <ul>
+        <li><a href="https://krazydad.com/play/sudoku/">Sudoku</a></li>
+        <li data-styles="Diagonal, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/blt/">BLT Sandwich</a></li>
+        <li data-styles="Diagonal, Windows"><a href="https://krazydad.com/play/cellblock/">Cellblock X</a></li>
+        <li><a href="https://krazydad.com/play/centerdot/">Center Dot</a></li>
+        <li data-styles="Windows, Kropki"><a href="https://krazydad.com/play/chagall/">Chagall Sudoku</a></li>
+        <li data-styles="Jigsaw, Consecutive" data-keywords="irregular"><a href="https://krazydad.com/play/jigcon/">Consecutive Jigsaw</a></li>
+        <li data-styles="Consecutive"><a href="https://krazydad.com/play/consec/">Consecutive Sudoku</a></li>
+        <li data-styles="Jigsaw, Sandwich" data-keywords="irregular sums"><a href="https://krazydad.com/play/dagwood/">Dagwood</a></li>
+        <li data-styles="Jigsaw, Consecutive, Skyscraper" data-keywords="irregular"><a href="https://krazydad.com/play/flatiron/">Flatiron Sudoku</a></li>
+        <li data-styles="Frame sums"><a href="https://krazydad.com/play/frame/">Frame Sudoku</a></li>
+        <li><a href="https://krazydad.com/play/hexsudoku/">Hex Sudoku</a></li>
+        <li data-keywords="outside"><a href="https://krazydad.com/play/insideout/">Inside-Out Sudoku</a></li>
+        <li data-keywords="comparison greater than less than"><a href="https://krazydad.com/play/jigoku/">Jigoku</a></li>
+        <li data-styles="Jigsaw" data-keywords="irregular"><a href="https://krazydad.com/play/jigsaw/">Jigsaw Sudoku</a></li>
+        <li data-styles="Diagonal, Jigsaw" data-keywords="irregular"><a href="https://krazydad.com/play/jigsawx/">Jigsaw X Sudoku</a></li>
+        <li data-styles="Jigsaw, Windows, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/kahlo/">Kahlo Sudoku</a></li>
+        <li data-styles="Jigsaw, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/kandinsky/">Kandinsky Sudoku</a></li>
+        <li data-keywords="arithmetic cages"><a href="https://krazydad.com/play/killer/">Killer Sudoku</a></li>
+        <li data-styles="Jigsaw, Consecutive, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/klee/">Klee Sudoku</a></li>
+        <li data-styles="Jigsaw, Kropki" data-keywords="irregular"><a href="https://krazydad.com/play/korbut/">Korbut Sudoku</a></li>
+        <li data-styles="Jigsaw, Skyscraper" data-keywords="irregular"><a href="https://krazydad.com/play/krazytown/">Krazytown</a></li>
+        <li data-styles="Consecutive, Windows"><a href="https://krazydad.com/play/kravitz/">Kravitz</a></li>
+        <li data-styles="Kropki"><a href="https://krazydad.com/play/kropkisudoku/">Kropki Sudoku</a></li>
+        <li data-keywords="minesweeper"><a href="https://krazydad.com/play/limesudoku/">Lime Sudoku</a></li>
+        <li data-styles="Windows, Frame sums"><a href="https://krazydad.com/play/mondrian/">Mondrian Sudoku</a></li>
+        <li><a href="https://krazydad.com/play/outside/">Outside Sudoku</a></li>
+        <li data-styles="Rainbow"><a href="https://krazydad.com/play/patchwork/">Patchwork Sudoku</a></li>
+        <li data-styles="Diagonal" data-keywords="center dot"><a href="https://krazydad.com/play/prisoner/">Prisoner X</a></li>
+        <li data-styles="Jigsaw, Rainbow" data-keywords="irregular"><a href="https://krazydad.com/play/jigrain/">Rainbow Jigsaw</a></li>
+        <li data-styles="Rainbow"><a href="https://krazydad.com/play/rainbow/">Rainbow Sudoku</a></li>
+        <li data-keywords="overlapping grids"><a href="https://krazydad.com/play/samurai/">Samurai Sudoku</a></li>
+        <li data-styles="Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/sandwich/">Sandwich Sudoku</a></li>
+        <li data-styles="Consecutive, Skyscraper"><a href="https://krazydad.com/play/skycon/">Skycon Sudoku</a></li>
+        <li data-styles="Skyscraper"><a href="https://krazydad.com/play/skysudoku/">Skyscraper Sudoku</a></li>
+        <li data-styles="Consecutive, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/sliders/">Sliders</a></li>
+        <li data-styles="Diagonal, Rainbow"><a href="https://krazydad.com/play/stitchwork/">Stitchwork Sudoku</a></li>
+        <li data-styles="Jigsaw, Consecutive, Windows" data-keywords="irregular"><a href="https://krazydad.com/play/windconsaw/">Windconsaw Sudoku</a></li>
+        <li data-styles="Jigsaw, Windows" data-keywords="irregular"><a href="https://krazydad.com/play/windsaw/">Windsaw Sudoku</a></li>
+        <li data-styles="Diagonal"><a href="https://krazydad.com/play/xsudoku/">X Sudoku</a></li>
+      </ul>
+    </section>
+
+    <aside id="creators" aria-labelledby="credits">
+      <h2 id="credits">Creators</h2>
+      <dl>
+        <div>
+          <dt><a href="https://krazydad.com/" data-keywords="Jim Bumgardner">KrazyDad</a></dt>
+          <dd>Jim Bumgardner’s logic and number puzzles. Play online or print a puzzle for later.</dd>
+          <dd class="tip">For dark mode, open the gear in a puzzle and choose <b>On</b> or <b>Auto</b>.</dd>
+        </div>
+        <div>
+          <dt><a href="https://cluesbysam.com/">Clues by Sam</a></dt>
+          <dd>A daily mystery where everyone tells the truth, even the criminals. Follow the clues to work out who’s guilty.</dd>
+        </div>
+      </dl>
+    </aside>
+    <footer><span id="storage" hidden>Favorites stay in this browser.</span><a href="#">Back to top ↑</a></footer>
+  </main>
+</body>
+</html>
