@@ -58,7 +58,7 @@ export default defineConfig(({ mode }) => ({
   ],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'dungeon54/index.html', 'flipflop/index.html', 'numsol/index.html', 'arcomage/index.html', 'puzzle-club/index.html', 'card-tables/index.html'],
+      input: ['index.html', 'krazydad/index.html', 'dungeon54/index.html', 'flipflop/index.html', 'numsol/index.html', 'arcomage/index.html', 'puzzle-club/index.html', 'card-tables/index.html'],
     },
   },
 }))

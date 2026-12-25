@@ -5,8 +5,13 @@ import { tables } from '../public/card-tables/games.js'
 const output = new URL('../dist-public/', import.meta.url)
 const privateRoutes = ['/chess-journey/', '/drawful/']
 
+// The external puzzle directory is accessible only by direct link.
+const directory = await readFile(new URL('krazydad/index.html', output), 'utf8')
+assert.match(directory, /<meta name="robots" content="noindex, nofollow">/)
+
 for (const filename of ['index.html', 'sitemap.xml']) {
   const contents = await readFile(new URL(filename, output), 'utf8')
+  assert(!contents.includes('/krazydad/'), `${filename} lists the unlisted puzzle directory`)
   for (const route of privateRoutes) {
     assert(!contents.includes(route), `${filename} links to private game ${route}`)
   }
