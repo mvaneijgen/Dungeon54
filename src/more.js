@@ -3,6 +3,7 @@ const input = search.querySelector('input')
 const type = search.querySelector('#type')
 const creator = search.querySelector('#creator')
 const favorites = search.querySelector('#favorites')
+const reset = search.querySelector('#reset')
 const status = search.querySelector('[role=status]')
 const empty = document.querySelector('#empty')
 const storage = document.querySelector('#storage')
@@ -41,8 +42,12 @@ const games = sections.flatMap(section => {
     const link = item.querySelector('a')
     const credit = credits.get(link.hostname)
     const source = credit?.textContent ?? link.hostname
+    const author = document.createElement('span')
+    author.className = 'author'
+    author.textContent = 'by ' + (credit?.dataset.author ?? source)
+    link.after(author)
     const styles = item.dataset.styles?.split(', ') ?? []
-    const text = normalize([link.textContent, source, credit?.dataset.keywords, category,
+    const text = normalize([link.textContent, author.textContent, source, item.querySelector('p')?.textContent, category,
       section.dataset.keywords, item.dataset.keywords, ...styles].join(' '))
     return { item, link, source, category, styles, text }
   })
@@ -63,7 +68,7 @@ function updateOptions(select, counts) {
   for (const option of select.options) {
     if (!option.value) continue
     const count = counts.get(option.value) ?? 0
-    option.textContent = option.value.split('/').at(-1) + ' (' + count + ')'
+    option.textContent = option.value.split('/').at(-1) + (option.selected ? '' : ' (' + count + ')')
     option.disabled = !count && !option.selected
   }
 }
@@ -91,8 +96,9 @@ function filter() {
   updateOptions(creator, creators)
   for (const section of sections) section.hidden = !section.querySelector('li:not([hidden])')
   status.textContent = visible + (visible === 1 ? ' game' : ' games')
+  reset.hidden = !(input.value || type.value || creator.value || starred)
   empty.hidden = visible > 0
-  empty.querySelector('p').textContent = starred && !saved.size
+  empty.textContent = starred && !saved.size
     ? 'No favorites yet. Tap the star beside a game to save it.'
     : 'No games match these filters.'
 }
@@ -128,7 +134,7 @@ favorites.addEventListener('click', () => {
   favorites.setAttribute('aria-pressed', String(favorites.getAttribute('aria-pressed') !== 'true'))
   showResults()
 })
-empty.querySelector('button').addEventListener('click', () => {
+reset.addEventListener('click', () => {
   input.value = type.value = creator.value = ''
   favorites.setAttribute('aria-pressed', 'false')
   showResults()

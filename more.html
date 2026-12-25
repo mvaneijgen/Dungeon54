@@ -30,109 +30,119 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input type="search" placeholder="Find a game" aria-label="Find a game" autocomplete="off">
       </label>
-      <select id="type" aria-label="Game type"><option value="">All types</option></select>
-      <select id="creator" aria-label="Creator"><option value="">All creators</option></select>
+      <div class="menus">
+        <label class="choice">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+          <span>Game type</span>
+          <select id="type"><option value="">All types</option></select>
+        </label>
+        <label class="choice">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+          <span>Creator</span>
+          <select id="creator"><option value="">All creators</option></select>
+        </label>
+      </div>
       <button type="button" aria-pressed="false" id="favorites">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z"/></svg>
         Favorites
       </button>
-      <span role="status"></span>
+      <div class="summary">
+        <span role="status"></span>
+        <button id="reset" type="button" hidden>Clear filters</button>
+      </div>
     </search>
-    <div id="empty" hidden>
-      <p></p>
-      <button type="button">Clear filters</button>
-    </div>
+    <p id="empty" hidden></p>
 
     <!-- Each section defines a game type. Creator names come from the website links below. -->
     <section data-keywords="logic grids">
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.7 6.6-.9z"/></svg>Logic &amp; deduction</h2>
       <ul>
-        <li data-keywords="daily mystery detective crime innocent guilty"><a href="https://cluesbysam.com/">Clues by Sam</a></li>
-        <li><a href="https://krazydad.com/play/queens/">7 Queens</a></li>
-        <li data-keywords="light up"><a href="https://krazydad.com/play/akari/">Akari</a></li>
-        <li><a href="https://krazydad.com/play/battleships/">Battleships</a></li>
-        <li><a href="https://krazydad.com/play/binox/">Binox (Binairo)</a></li>
-        <li><a href="https://krazydad.com/play/dumplings/">Dumplings</a></li>
-        <li><a href="https://krazydad.com/play/galaxies/">Galaxies</a></li>
-        <li><a href="https://krazydad.com/play/konograms/">Konograms (Nonograms)</a></li>
-        <li data-keywords="minesweeper"><a href="https://krazydad.com/play/limesweeper/">Limesweeper</a></li>
-        <li><a href="https://krazydad.com/play/starbattle/">Star Battle</a></li>
-        <li><a href="https://krazydad.com/play/troix/">Troix</a></li>
+        <li data-keywords="daily mystery detective crime innocent guilty"><a href="https://cluesbysam.com/">Clues by Sam</a><p>Follow today’s clues to work out who’s innocent and who’s a criminal.</p></li>
+        <li><a href="https://krazydad.com/play/queens/">7 Queens</a><p>Place one queen in each realm so no two can attack each other.</p></li>
+        <li data-keywords="light up"><a href="https://krazydad.com/play/akari/">Akari</a><p>Light every white square without letting two bulbs shine on each other.</p></li>
+        <li><a href="https://krazydad.com/play/battleships/">Battleships</a><p>Use the row and column totals to locate every ship in the fleet.</p></li>
+        <li><a href="https://krazydad.com/play/binox/">Binox (Binairo)</a><p>Balance Xs and Os in each row and column without making three in a row.</p></li>
+        <li><a href="https://krazydad.com/play/dumplings/">Dumplings</a><p>Give each row and column equal helpings of all three dumpling flavors.</p></li>
+        <li><a href="https://krazydad.com/play/galaxies/">Galaxies</a><p>Draw a region around each dot that looks the same after a half turn.</p></li>
+        <li><a href="https://krazydad.com/play/konograms/">Konograms (Nonograms)</a><p>Shade runs of squares to reveal the picture hidden in the grid.</p></li>
+        <li data-keywords="minesweeper"><a href="https://krazydad.com/play/limesweeper/">Limesweeper</a><p>Track down hidden limes by counting how many touch each numbered square.</p></li>
+        <li><a href="https://krazydad.com/play/starbattle/">Star Battle</a><p>Balance stars across rows, columns and regions without letting them touch.</p></li>
+        <li><a href="https://krazydad.com/play/troix/">Troix</a><p>Place equal numbers of X, O and I in each row and column.</p></li>
       </ul>
     </section>
 
     <section>
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h10a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h10"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></svg>Paths &amp; loops</h2>
       <ul>
-        <li><a href="https://krazydad.com/play/area51/">Area 51</a></li>
-        <li data-keywords="hashiwokakero"><a href="https://krazydad.com/play/bridges/">Bridges (Hashi)</a></li>
-        <li data-keywords="corral"><a href="https://krazydad.com/play/corral/">Cow &amp; Cactus</a></li>
-        <li><a href="https://krazydad.com/play/masyu/">Masyu</a></li>
-        <li><a href="https://krazydad.com/play/slitherlink/">Slitherlink</a></li>
-        <li><a href="https://krazydad.com/play/splitends/">Split Ends</a></li>
-        <li><a href="https://krazydad.com/play/tracks/">Train Tracks</a></li>
-        <li><a href="https://krazydad.com/play/vslitherlink/">Variety Slitherlink</a></li>
-        <li><a href="https://krazydad.com/play/vermicelli/">Vermicelli</a></li>
+        <li><a href="https://krazydad.com/play/area51/">Area 51</a><p>Draw one loop to keep the aliens safe from mutant cacti.</p></li>
+        <li data-keywords="hashiwokakero"><a href="https://krazydad.com/play/bridges/">Bridges (Hashi)</a><p>Connect the numbered islands with bridges that never cross.</p></li>
+        <li data-keywords="corral"><a href="https://krazydad.com/play/corral/">Cow &amp; Cactus</a><p>Build one fence that keeps every cow in and every cactus out.</p></li>
+        <li><a href="https://krazydad.com/play/masyu/">Masyu</a><p>Loop through the circles, turning at black and going straight at white.</p></li>
+        <li><a href="https://krazydad.com/play/slitherlink/">Slitherlink</a><p>Join dots in one loop so each number counts the sides you draw around it.</p></li>
+        <li><a href="https://krazydad.com/play/splitends/">Split Ends</a><p>Arrange the symbols so their ends never meet in a straight line.</p></li>
+        <li><a href="https://krazydad.com/play/tracks/">Train Tracks</a><p>Lay a track from entrance to exit that fits the row and column totals.</p></li>
+        <li><a href="https://krazydad.com/play/vslitherlink/">Variety Slitherlink</a><p>Trace one loop along the edges of unusual tiles to match the numbers.</p></li>
+        <li><a href="https://krazydad.com/play/vermicelli/">Vermicelli</a><p>Wind one continuous loop through every open square exactly once.</p></li>
       </ul>
     </section>
 
     <section>
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h8M7 3v8m7-4h7M4 15l6 6m0-6-6 6m10-5h7m-7 4h7"/></svg>Number puzzles</h2>
       <ul>
-        <li><a href="https://krazydad.com/play/futoshiki/">Futoshiki</a></li>
-        <li data-keywords="kenken arithmetic"><a href="https://krazydad.com/play/inkies/">Inkies</a></li>
-        <li><a href="https://krazydad.com/play/kakuro/">Kakuro</a></li>
-        <li><a href="https://krazydad.com/play/kropki/">Kropki</a></li>
-        <li><a href="https://krazydad.com/play/ripple/">Ripple Effect</a></li>
-        <li><a href="https://krazydad.com/play/sky4/">Skyscraper 4×4</a></li>
-        <li><a href="https://krazydad.com/play/sky5/">Skyscraper 5×5</a></li>
-        <li><a href="https://krazydad.com/play/sky6/">Skyscraper 6×6</a></li>
-        <li><a href="https://krazydad.com/play/suguru/">Suguru</a></li>
+        <li><a href="https://krazydad.com/play/futoshiki/">Futoshiki</a><p>Use greater-than and less-than signs to place digits without repeats.</p></li>
+        <li data-keywords="kenken arithmetic"><a href="https://krazydad.com/play/inkies/">Inkies</a><p>Pick digits that combine to make the target number in each cage.</p></li>
+        <li><a href="https://krazydad.com/play/kakuro/">Kakuro</a><p>Solve a number crossword by adding distinct digits to reach each clue.</p></li>
+        <li><a href="https://krazydad.com/play/kropki/">Kropki</a><p>Follow dots to pair consecutive numbers or a number and its double.</p></li>
+        <li><a href="https://krazydad.com/play/ripple/">Ripple Effect</a><p>Fill each region and leave wider gaps between larger matching digits.</p></li>
+        <li><a href="https://krazydad.com/play/sky4/">Skyscraper 4×4</a><p>Arrange towers of heights 1 to 4 to match the views from the edges.</p></li>
+        <li><a href="https://krazydad.com/play/sky5/">Skyscraper 5×5</a><p>Place towers from 1 to 5 stories high so each clue counts those in view.</p></li>
+        <li><a href="https://krazydad.com/play/sky6/">Skyscraper 6×6</a><p>Match six rows of towers to clues that count how many you can see.</p></li>
+        <li><a href="https://krazydad.com/play/suguru/">Suguru</a><p>Number each region from 1 up so equal digits never touch, even diagonally.</p></li>
       </ul>
     </section>
 
     <section data-keywords="variants">
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Sudoku</h2>
       <ul>
-        <li><a href="https://krazydad.com/play/sudoku/">Sudoku</a></li>
-        <li data-styles="Diagonal, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/blt/">BLT Sandwich</a></li>
-        <li data-styles="Diagonal, Windows"><a href="https://krazydad.com/play/cellblock/">Cellblock X</a></li>
-        <li><a href="https://krazydad.com/play/centerdot/">Center Dot</a></li>
-        <li data-styles="Windows, Kropki"><a href="https://krazydad.com/play/chagall/">Chagall Sudoku</a></li>
-        <li data-styles="Jigsaw, Consecutive" data-keywords="irregular"><a href="https://krazydad.com/play/jigcon/">Consecutive Jigsaw</a></li>
-        <li data-styles="Consecutive"><a href="https://krazydad.com/play/consec/">Consecutive Sudoku</a></li>
-        <li data-styles="Jigsaw, Sandwich" data-keywords="irregular sums"><a href="https://krazydad.com/play/dagwood/">Dagwood</a></li>
-        <li data-styles="Jigsaw, Consecutive, Skyscraper" data-keywords="irregular"><a href="https://krazydad.com/play/flatiron/">Flatiron Sudoku</a></li>
-        <li data-styles="Frame sums"><a href="https://krazydad.com/play/frame/">Frame Sudoku</a></li>
-        <li><a href="https://krazydad.com/play/hexsudoku/">Hex Sudoku</a></li>
-        <li data-keywords="outside"><a href="https://krazydad.com/play/insideout/">Inside-Out Sudoku</a></li>
-        <li data-keywords="comparison greater than less than"><a href="https://krazydad.com/play/jigoku/">Jigoku</a></li>
-        <li data-styles="Jigsaw" data-keywords="irregular"><a href="https://krazydad.com/play/jigsaw/">Jigsaw Sudoku</a></li>
-        <li data-styles="Diagonal, Jigsaw" data-keywords="irregular"><a href="https://krazydad.com/play/jigsawx/">Jigsaw X Sudoku</a></li>
-        <li data-styles="Jigsaw, Windows, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/kahlo/">Kahlo Sudoku</a></li>
-        <li data-styles="Jigsaw, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/kandinsky/">Kandinsky Sudoku</a></li>
-        <li data-keywords="arithmetic cages"><a href="https://krazydad.com/play/killer/">Killer Sudoku</a></li>
-        <li data-styles="Jigsaw, Consecutive, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/klee/">Klee Sudoku</a></li>
-        <li data-styles="Jigsaw, Kropki" data-keywords="irregular"><a href="https://krazydad.com/play/korbut/">Korbut Sudoku</a></li>
-        <li data-styles="Jigsaw, Skyscraper" data-keywords="irregular"><a href="https://krazydad.com/play/krazytown/">Krazytown</a></li>
-        <li data-styles="Consecutive, Windows"><a href="https://krazydad.com/play/kravitz/">Kravitz</a></li>
-        <li data-styles="Kropki"><a href="https://krazydad.com/play/kropkisudoku/">Kropki Sudoku</a></li>
-        <li data-keywords="minesweeper"><a href="https://krazydad.com/play/limesudoku/">Lime Sudoku</a></li>
-        <li data-styles="Windows, Frame sums"><a href="https://krazydad.com/play/mondrian/">Mondrian Sudoku</a></li>
-        <li><a href="https://krazydad.com/play/outside/">Outside Sudoku</a></li>
-        <li data-styles="Rainbow"><a href="https://krazydad.com/play/patchwork/">Patchwork Sudoku</a></li>
-        <li data-styles="Diagonal" data-keywords="center dot"><a href="https://krazydad.com/play/prisoner/">Prisoner X</a></li>
-        <li data-styles="Jigsaw, Rainbow" data-keywords="irregular"><a href="https://krazydad.com/play/jigrain/">Rainbow Jigsaw</a></li>
-        <li data-styles="Rainbow"><a href="https://krazydad.com/play/rainbow/">Rainbow Sudoku</a></li>
-        <li data-keywords="overlapping grids"><a href="https://krazydad.com/play/samurai/">Samurai Sudoku</a></li>
-        <li data-styles="Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/sandwich/">Sandwich Sudoku</a></li>
-        <li data-styles="Consecutive, Skyscraper"><a href="https://krazydad.com/play/skycon/">Skycon Sudoku</a></li>
-        <li data-styles="Skyscraper"><a href="https://krazydad.com/play/skysudoku/">Skyscraper Sudoku</a></li>
-        <li data-styles="Consecutive, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/sliders/">Sliders</a></li>
-        <li data-styles="Diagonal, Rainbow"><a href="https://krazydad.com/play/stitchwork/">Stitchwork Sudoku</a></li>
-        <li data-styles="Jigsaw, Consecutive, Windows" data-keywords="irregular"><a href="https://krazydad.com/play/windconsaw/">Windconsaw Sudoku</a></li>
-        <li data-styles="Jigsaw, Windows" data-keywords="irregular"><a href="https://krazydad.com/play/windsaw/">Windsaw Sudoku</a></li>
-        <li data-styles="Diagonal"><a href="https://krazydad.com/play/xsudoku/">X Sudoku</a></li>
+        <li><a href="https://krazydad.com/play/sudoku/">Sudoku</a><p>Place the digits 1–9 once in each row, column and 3×3 box.</p></li>
+        <li data-styles="Diagonal, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/blt/">BLT Sandwich</a><p>Use the sums between 1 and 9 and fit 1–9 on both diagonals.</p></li>
+        <li data-styles="Diagonal, Windows"><a href="https://krazydad.com/play/cellblock/">Cellblock X</a><p>Fit 1–9 on both diagonals and in four extra shaded boxes.</p></li>
+        <li><a href="https://krazydad.com/play/centerdot/">Center Dot</a><p>Place 1–9 across the nine center squares of the 3×3 boxes.</p></li>
+        <li data-styles="Windows, Kropki"><a href="https://krazydad.com/play/chagall/">Chagall Sudoku</a><p>Use the dots to pair up digits and fill four extra shaded boxes.</p></li>
+        <li data-styles="Jigsaw, Consecutive" data-keywords="irregular"><a href="https://krazydad.com/play/jigcon/">Consecutive Jigsaw</a><p>Fit 1–9 in each jigsaw piece and put consecutive digits across bars.</p></li>
+        <li data-styles="Consecutive"><a href="https://krazydad.com/play/consec/">Consecutive Sudoku</a><p>Place numbers one apart on either side of each white bar.</p></li>
+        <li data-styles="Jigsaw, Sandwich" data-keywords="irregular sums"><a href="https://krazydad.com/play/dagwood/">Dagwood</a><p>Fill irregular regions using the sums of digits between 1 and 9.</p></li>
+        <li data-styles="Jigsaw, Consecutive, Skyscraper" data-keywords="irregular"><a href="https://krazydad.com/play/flatiron/">Flatiron Sudoku</a><p>Use skyline counts and consecutive pairs to fill jigsaw pieces.</p></li>
+        <li data-styles="Frame sums"><a href="https://krazydad.com/play/frame/">Frame Sudoku</a><p>Make the first three digits from each edge add up to its clue.</p></li>
+        <li><a href="https://krazydad.com/play/hexsudoku/">Hex Sudoku</a><p>Fit 16 different symbols in each row, column and 4×4 box.</p></li>
+        <li data-keywords="outside"><a href="https://krazydad.com/play/insideout/">Inside-Out Sudoku</a><p>Place each edge digit in one of the three closest squares in its line.</p></li>
+        <li data-keywords="comparison greater than less than"><a href="https://krazydad.com/play/jigoku/">Jigoku</a><p>Fill a blank grid using only greater-than and less-than signs.</p></li>
+        <li data-styles="Jigsaw" data-keywords="irregular"><a href="https://krazydad.com/play/jigsaw/">Jigsaw Sudoku</a><p>Fit 1–9 in every row, column and oddly shaped jigsaw piece.</p></li>
+        <li data-styles="Diagonal, Jigsaw" data-keywords="irregular"><a href="https://krazydad.com/play/jigsawx/">Jigsaw X Sudoku</a><p>Place 1–9 in every jigsaw piece and along both diagonals.</p></li>
+        <li data-styles="Jigsaw, Windows, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/kahlo/">Kahlo Sudoku</a><p>Use edge sums to fill irregular regions and four extra windows.</p></li>
+        <li data-styles="Jigsaw, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/kandinsky/">Kandinsky Sudoku</a><p>Add the first three digits from each edge as you fill jigsaw pieces.</p></li>
+        <li data-keywords="arithmetic cages"><a href="https://krazydad.com/play/killer/">Killer Sudoku</a><p>Fill each outlined cage with distinct digits that add up to its total.</p></li>
+        <li data-styles="Jigsaw, Consecutive, Frame sums" data-keywords="irregular"><a href="https://krazydad.com/play/klee/">Klee Sudoku</a><p>Combine edge sums and consecutive pairs to fill jigsaw pieces.</p></li>
+        <li data-styles="Jigsaw, Kropki" data-keywords="irregular"><a href="https://krazydad.com/play/korbut/">Korbut Sudoku</a><p>Use dots to spot consecutive or doubled digits in a jigsaw grid.</p></li>
+        <li data-styles="Jigsaw, Skyscraper" data-keywords="irregular"><a href="https://krazydad.com/play/krazytown/">Krazytown</a><p>Match the visible tower counts while fitting 1–9 in each jigsaw piece.</p></li>
+        <li data-styles="Consecutive, Windows"><a href="https://krazydad.com/play/kravitz/">Kravitz</a><p>Place consecutive digits across bars and fill four extra windows.</p></li>
+        <li data-styles="Kropki"><a href="https://krazydad.com/play/kropkisudoku/">Kropki Sudoku</a><p>Use white dots for consecutive pairs and black dots for doubles.</p></li>
+        <li data-keywords="minesweeper"><a href="https://krazydad.com/play/limesudoku/">Lime Sudoku</a><p>Use each clue’s count to place three limes per row, column and box.</p></li>
+        <li data-styles="Windows, Frame sums"><a href="https://krazydad.com/play/mondrian/">Mondrian Sudoku</a><p>Match the sums of the outer three digits and fill four extra boxes.</p></li>
+        <li><a href="https://krazydad.com/play/outside/">Outside Sudoku</a><p>Fit each clue digit into one of the first three cells from its edge.</p></li>
+        <li data-styles="Rainbow"><a href="https://krazydad.com/play/patchwork/">Patchwork Sudoku</a><p>Fit 1–9 once per color, even when the patches cross box boundaries.</p></li>
+        <li data-styles="Diagonal" data-keywords="center dot"><a href="https://krazydad.com/play/prisoner/">Prisoner X</a><p>Fit 1–9 on both diagonals and across the nine box centers.</p></li>
+        <li data-styles="Jigsaw, Rainbow" data-keywords="irregular"><a href="https://krazydad.com/play/jigrain/">Rainbow Jigsaw</a><p>Fit 1–9 once in each color and once in each jigsaw piece.</p></li>
+        <li data-styles="Rainbow"><a href="https://krazydad.com/play/rainbow/">Rainbow Sudoku</a><p>Place 1–9 once per color as well as in each row, column and box.</p></li>
+        <li data-keywords="overlapping grids"><a href="https://krazydad.com/play/samurai/">Samurai Sudoku</a><p>Solve overlapping grids where shared boxes must work in both puzzles.</p></li>
+        <li data-styles="Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/sandwich/">Sandwich Sudoku</a><p>Make the digits between 1 and 9 add up to the clue at the edge.</p></li>
+        <li data-styles="Consecutive, Skyscraper"><a href="https://krazydad.com/play/skycon/">Skycon Sudoku</a><p>Match visible tower counts and place consecutive heights across bars.</p></li>
+        <li data-styles="Skyscraper"><a href="https://krazydad.com/play/skysudoku/">Skyscraper Sudoku</a><p>Match each skyline clue by counting towers that taller ones don’t hide.</p></li>
+        <li data-styles="Consecutive, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/sliders/">Sliders</a><p>Combine consecutive pairs with sums of the digits between 1 and 9.</p></li>
+        <li data-styles="Diagonal, Rainbow"><a href="https://krazydad.com/play/stitchwork/">Stitchwork Sudoku</a><p>Fit 1–9 once in each color and along both main diagonals.</p></li>
+        <li data-styles="Jigsaw, Consecutive, Windows" data-keywords="irregular"><a href="https://krazydad.com/play/windconsaw/">Windconsaw Sudoku</a><p>Fit consecutive pairs into a jigsaw grid with four extra windows.</p></li>
+        <li data-styles="Jigsaw, Windows" data-keywords="irregular"><a href="https://krazydad.com/play/windsaw/">Windsaw Sudoku</a><p>Place 1–9 in each jigsaw piece and in four extra shaded windows.</p></li>
+        <li data-styles="Diagonal"><a href="https://krazydad.com/play/xsudoku/">X Sudoku</a><p>Place 1–9 once in every row, column, box and main diagonal.</p></li>
       </ul>
     </section>
 
@@ -140,12 +150,12 @@
       <h2 id="credits">Creators</h2>
       <dl>
         <div>
-          <dt><a href="https://krazydad.com/" data-keywords="Jim Bumgardner">KrazyDad</a></dt>
+          <dt><a href="https://krazydad.com/" data-author="Jim Bumgardner (KrazyDad)">KrazyDad</a></dt>
           <dd>Jim Bumgardner’s logic and number puzzles. Play online or print a puzzle for later.</dd>
           <dd class="tip">For dark mode, open the gear in a puzzle and choose <b>On</b> or <b>Auto</b>.</dd>
         </div>
         <div>
-          <dt><a href="https://cluesbysam.com/">Clues by Sam</a></dt>
+          <dt><a href="https://cluesbysam.com/" data-author="Sam">Clues by Sam</a></dt>
           <dd>A daily mystery where everyone tells the truth, even the criminals. Follow the clues to work out who’s guilty.</dd>
         </div>
       </dl>
