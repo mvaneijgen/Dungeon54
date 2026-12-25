@@ -44,7 +44,7 @@ const games = sections.flatMap(section => {
     const source = credit?.textContent ?? link.hostname
     const author = document.createElement('span')
     author.className = 'author'
-    author.textContent = 'by ' + (credit?.dataset.author ?? source)
+    author.append('by ', credit?.hasAttribute('data-catalog') ? credit.cloneNode(true) : credit?.dataset.author ?? source)
     link.after(author)
     const styles = item.dataset.styles?.split(', ') ?? []
     const text = normalize([link.textContent, author.textContent, source, item.querySelector('p')?.textContent, category,

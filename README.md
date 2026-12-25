@@ -15,7 +15,7 @@ Build the public version with `pnpm build:public`. [Deploy the public Game Shelf
 [More games](https://dungeon54.mvaneijgen.nl/more) lists games hosted by other creators. Edit [more.html](more.html) to add a game.
 
 - Add a list item with a direct HTTPS link followed by a short gameplay description in a `<p>` under the matching game type. A new section with a heading creates a new type automatically.
-- Add a creator link and short description under `#creators`. Set `data-author` on the creator link for a custom byline. The filter matches games to creators by hostname and falls back to the hostname for new sites.
+- Add a creator link and short description under `#creators`. Set `data-author` on the creator link for a custom byline. Add `data-catalog` to link the creator’s name on each card to their game catalog. The filter matches games to creators by hostname and falls back to the hostname for new sites.
 - Optional `data-keywords` provide search aliases. Use `data-styles="Diagonal, Jigsaw"` for games that fit several styles within a type.
 
 ## Run locally
