@@ -16,6 +16,7 @@ Build the public version with `pnpm build:public`. [Deploy the public Game Shelf
 
 - Add a list item with a direct HTTPS link followed by a short gameplay description in a `<p>` under the matching game type. A new section with a heading creates a new type automatically.
 - Add a creator link and short description under `#creators`. Set `data-author` on the creator link for a custom byline. Add `data-catalog` to link the creator’s name on each card to their game catalog. The filter matches games to creators by hostname and falls back to the hostname for new sites.
+- For titles with a separate PDF collection, add a link with class `pdf` inside `<div class="formats">` after the description. For a PDF book, point the title to its official page and use a `<span class="pdf">` for the availability label. Link to the publisher’s page for the correct edition. [Pen and paper view](https://dungeon54.mvaneijgen.nl/more?format=pdf) opens the PDF links first.
 - Optional `data-keywords` provide search aliases. Use `data-styles="Diagonal, Jigsaw"` for games that fit several styles within a type.
 
 ## Run locally
