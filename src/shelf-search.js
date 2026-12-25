@@ -3,7 +3,7 @@ const input = document.getElementById('game-search')
 const count = document.getElementById('game-count')
 const empty = document.getElementById('game-search-empty')
 const more = document.querySelector('.more-card')
-const directoryText = more.textContent.toLowerCase() + ' sudoku logic numbers'
+const directoryText = more.textContent.toLowerCase() + ' numbers mysteries'
 const games = Array.from(document.querySelectorAll('#games .game:not(.more-card)'), (card) => ({
   card,
   text: card.textContent.toLowerCase(),
@@ -21,7 +21,7 @@ function filterGames() {
 
   count.textContent = terms.length ? `${visible} of ${games.length} games` : `${games.length} browser games`
   more.hidden = !terms.every(term => directoryText.includes(term))
-  if (!visible && !more.hidden) count.textContent = 'More games'
+  if (!visible && !more.hidden) count.textContent = 'More puzzle games'
   empty.hidden = visible > 0 || !more.hidden
 }
 

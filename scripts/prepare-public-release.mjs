@@ -50,20 +50,22 @@ for (const { game } of tables) {
   await writeFile(new URL(path + 'index.html', output), html)
   xml = xml.replace('</urlset>', `  <url><loc>${site}${path}</loc></url>\n</urlset>`)
 }
-// /more is a directory of links, so it has no VideoGame schema.
-await writeFile(sitemap, xml.replace('</urlset>', '  <url><loc>' + site + 'more</loc></url>\n</urlset>'))
+xml = xml.replace('</urlset>', '  <url><loc>' + site + 'more</loc></url>\n</urlset>')
+await writeFile(sitemap, xml)
 
 // Include the standalone games copied from public/ as well as Vite entries.
 for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
   assert(url.startsWith(site))
   const path = url.slice(site.length)
-  const file = new URL(path + 'index.html', output)
+  const isDirectory = path === 'more'
+  const file = new URL(isDirectory ? 'more.html' : path + 'index.html', output)
   const html = await readFile(file, 'utf8')
   const title = html.match(/<title>(.*?)<\/title>/)[1]
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1]
-  const id = path.split('/').at(-2) || 'shelf'
+  const id = isDirectory ? 'more' : path.split('/').at(-2) || 'shelf'
   const image = `share/${id}.jpg`
   const alt = id === 'shelf' ? 'The Game Shelf with illustrated garden, dungeon and moth covers'
+    : isDirectory ? 'Game Shelf’s online logic puzzles under a starry sky with a crescent moon'
     : id === 'card-tables' ? 'Solo card tables with illustrated bells, hourglass and moonlit boat'
     : 'Illustrated game cover for ' + title.split(/ · | — /)[0]
   assert((await readFile(new URL(image, output))).length > 0, image)
@@ -87,7 +89,7 @@ for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${site}${image}">
   <meta name="twitter:image:alt" content="${alt}">`
-  if (path && path !== 'card-tables/') {
+  if (path && !isDirectory && path !== 'card-tables/') {
     const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
     const game = {
       '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'],
@@ -99,5 +101,14 @@ for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
     }
     head += `\n  <script type="application/ld+json">${JSON.stringify(game).replaceAll('<', '\\u003c')}</script>`
   }
-  await writeFile(file, html.replace(/ *<link rel="canonical".*\n/, '').replace('</head>', head + '\n</head>'))
+  const page = html.replace(/ *<link rel="canonical".*\n/, '').replace('</head>', head + '\n</head>')
+  if (isDirectory) {
+    const data = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
+    assert.equal(data['@type'], 'CollectionPage')
+    assert.equal(data.url, url)
+    assert.equal(data.mainEntity.numberOfItems, page.match(/class="author"/g).length)
+    assert.equal(page.match(/rel="canonical"/g).length, 1)
+    assert(page.includes('property="og:url" content="' + url + '"'))
+  }
+  await writeFile(file, page)
 }

@@ -1,5 +1,6 @@
 import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { directoryHtml } from './src/directory-html.ts'
 import { tables } from './public/card-tables/games.js'
 
 function escapeText(text: string) {
@@ -27,6 +28,12 @@ export default defineConfig(({ mode }) => ({
   preview: { proxy: { '/drawful/': { target: 'http://127.0.0.1:3336', changeOrigin: false } } },
   plugins: [
     vue(),
+    {
+      name: 'puzzle-directory',
+      transformIndexHtml(html, context) {
+        if (context.filename.endsWith('/more.html')) return directoryHtml(html)
+      },
+    },
     mode === 'public-release' && {
       name: 'public-game-shelf',
       transformIndexHtml(html) {

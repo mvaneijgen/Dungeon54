@@ -6,8 +6,8 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181a18">
-  <meta name="description" content="Browse daily mysteries, logic grids and puzzle collections by independent creators. Search, filter by type and save favorites.">
-  <title>More games · Game Shelf</title>
+  <meta name="description" content="Find daily mysteries, logic puzzles and Sudoku variants from KrazyDad, Clues by Sam and Thinky Games. Filter by puzzle type or creator and save your favorites.">
+  <title>Online Logic Puzzles, Daily Mysteries &amp; Sudoku · Game Shelf</title>
   <link rel="icon" href="/arcade/shelf.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/shelf.css">
   <link rel="stylesheet" href="/src/more.css">
@@ -15,14 +15,15 @@
 </head>
 <body>
   <main class="shelf">
-    <nav>
+    <nav aria-label="Directory">
       <a href="/"><img src="/arcade/shelf.svg" width="26" height="26" alt="">Game Shelf</a>
+      <span aria-current="page">Logic puzzles</span>
       <a href="#creators">Creators <span aria-hidden="true">↓</span></a>
     </nav>
     <header>
       <img class="sky" src="/arcade/more.svg" alt="">
-      <h1>More <em>games</em></h1>
-      <p>Play on the creator’s site or star a game for later.</p>
+      <h1>Online <em>logic puzzles</em></h1>
+      <p>Choose a daily mystery, a number puzzle or a twist on classic Sudoku. Play on the creator’s site and save your favorites here.</p>
     </header>
 
     <search hidden>
@@ -54,8 +55,9 @@
     <p id="empty" hidden></p>
 
     <!-- Each section defines a game type. Creator names come from the website links below. -->
-    <section data-keywords="logic grids">
+    <section id="logic" data-keywords="logic grids">
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.7 6.6-.9z"/></svg>Logic &amp; deduction</h2>
+      <p>For a daily whodunit, try Clues by Sam or Murdle. Thinky Dailies changes the rules with each puzzle.</p>
       <ul>
         <li data-styles="Daily puzzles" data-keywords="mystery detective crime innocent guilty"><a href="https://cluesbysam.com/">Clues by Sam</a><p>Follow today’s clues to work out who’s innocent and who’s a criminal.</p></li>
         <li data-styles="Daily puzzles" data-keywords="thinkygames adventure riddles archive"><a href="https://thinkygames.com/dailies/">Thinky Dailies</a><p>Follow a story through a series of puzzles with new rules each day.</p></li>
@@ -75,8 +77,9 @@
       </ul>
     </section>
 
-    <section data-keywords="libraries galleries">
+    <section id="collections" data-keywords="libraries galleries">
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Puzzle collections</h2>
+      <p>Simon Tatham’s puzzles can generate a fresh board for you. PuzzleScript lets you explore games by different designers.</p>
       <ul>
         <li data-keywords="simon tatham portable puzzle collection logic net black box"><a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Simon Tatham’s Puzzles</a><p>Rotate wires in Net or trace rays to find hidden balls in Black Box.</p></li>
         <li data-keywords="logic grids deduction puzzlebaron"><a href="https://logic.puzzlebaron.com/">Puzzle Baron Logic Puzzles</a><p>Choose a grid size and cross off impossible pairings until every clue fits.</p></li>
@@ -84,8 +87,9 @@
       </ul>
     </section>
 
-    <section>
+    <section id="loops">
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h10a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h10"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></svg>Paths &amp; loops</h2>
+      <p>In Slitherlink, a zero rules out all four edges of a cell. In Masyu, a black circle tells you where to turn.</p>
       <ul>
         <li><a href="https://krazydad.com/play/area51/">Area 51</a><p>Draw one loop to keep the aliens safe from mutant cacti.</p></li>
         <li data-keywords="hashiwokakero"><a href="https://krazydad.com/play/bridges/">Bridges (Hashi)</a><p>Connect the numbered islands with bridges that never cross.</p></li>
@@ -99,8 +103,9 @@
       </ul>
     </section>
 
-    <section>
+    <section id="numbers">
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h8M7 3v8m7-4h7M4 15l6 6m0-6-6 6m10-5h7m-7 4h7"/></svg>Number puzzles</h2>
+      <p>Try Kakuro if you like sums. For a spatial challenge, count the towers you can see from each side of a Skyscraper grid.</p>
       <ul>
         <li><a href="https://krazydad.com/play/futoshiki/">Futoshiki</a><p>Use greater-than and less-than signs to place digits without repeats.</p></li>
         <li data-keywords="kenken arithmetic"><a href="https://krazydad.com/play/inkies/">Inkies</a><p>Pick digits that combine to make the target number in each cage.</p></li>
@@ -114,8 +119,9 @@
       </ul>
     </section>
 
-    <section data-keywords="variants">
-      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Sudoku</h2>
+    <section id="sudoku" data-keywords="variants" data-type="Sudoku">
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Sudoku and variants</h2>
+      <p>Start with KrazyDad’s classic Sudoku. X Sudoku adds two diagonals, while Killer Sudoku gives you sums for groups of cells.</p>
       <ul>
         <li><a href="https://krazydad.com/play/sudoku/">Sudoku</a><p>Place the digits 1–9 once in each row, column and 3×3 box.</p></li>
         <li data-styles="Diagonal, Sandwich" data-keywords="sums"><a href="https://krazydad.com/play/blt/">BLT Sandwich</a><p>Use the sums between 1 and 9 and fit 1–9 on both diagonals.</p></li>
@@ -201,6 +207,7 @@
         </div>
       </dl>
     </aside>
+    <p class="related">Also on Game Shelf, trace a flower path in <a href="/garden-sweeper/">Garden Sweeper</a> or fit six rooms into the daily <a href="/dungeon-zoning-board/">Dungeon Zoning Board</a> puzzle.</p>
     <footer><span id="storage" hidden>Favorites stay in this browser.</span><a href="#">Back to top ↑</a></footer>
   </main>
 </body>

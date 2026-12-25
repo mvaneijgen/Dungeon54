@@ -35,17 +35,18 @@ function normalize(text) {
   return text.toLowerCase().replaceAll('×', 'x').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 
+function categoryName(section) {
+  return section.dataset.type || section.querySelector('h2').textContent
+}
+
 const games = sections.flatMap(section => {
-  const category = section.querySelector('h2').textContent
+  const category = categoryName(section)
   type.add(new Option(category, category))
   return [...section.querySelectorAll('li')].map(item => {
     const link = item.querySelector('a')
     const credit = credits.get(link.hostname)
     const source = credit?.textContent ?? link.hostname
-    const author = document.createElement('span')
-    author.className = 'author'
-    author.append('by ', credit?.hasAttribute('data-catalog') ? credit.cloneNode(true) : credit?.dataset.author ?? source)
-    link.after(author)
+    const author = item.querySelector('.author')
     const styles = item.dataset.styles?.split(', ') ?? []
     const text = normalize([link.textContent, author.textContent, source, item.querySelector('p')?.textContent, category,
       section.dataset.keywords, item.dataset.keywords, ...styles].join(' '))
@@ -55,7 +56,7 @@ const games = sections.flatMap(section => {
 
 for (const name of new Set(games.map(game => game.source))) creator.add(new Option(name, name))
 for (const section of sections) {
-  const category = section.querySelector('h2').textContent
+  const category = categoryName(section)
   const styles = new Set(games.filter(game => game.category === category).flatMap(game => game.styles))
   if (!styles.size) continue
   const group = document.createElement('optgroup')
