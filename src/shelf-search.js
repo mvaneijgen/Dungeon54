@@ -3,7 +3,7 @@ const input = document.getElementById('game-search')
 const count = document.getElementById('game-count')
 const empty = document.getElementById('game-search-empty')
 const more = document.querySelector('.more-card')
-const directoryText = more.textContent.toLowerCase() + ' sudoku logic numbers mysteries pdf pen and paper ereader e-reader e-ink boox workworkwork lok abdec lineon nightwalk keyplay clues by sam thinky games'
+const directoryText = more.textContent.toLowerCase() + ' sudoku logic numbers mysteries breinbreker rekenpuzzel cryptarithm peter de vlieger pdf pen and paper ereader e-reader e-ink boox workworkwork lok abdec lineon nightwalk keyplay clues by sam thinky games'
 const games = Array.from(document.querySelectorAll('#games .game:not(.more-card)'), (card) => ({
   card,
   text: card.textContent.toLowerCase(),
